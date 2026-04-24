@@ -1,294 +1,261 @@
 <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finding Calm: The Full Journey</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'on-secondary-container': '#584b73',
+              'surface-bright': '#faf9f6',
+              'primary-fixed': '#fdbb9a',
+              'on-error-container': '#671200',
+              'on-surface-variant': '#5d605c',
+              'on-primary-fixed-variant': '#6d3f27',
+              'on-primary-fixed': '#4b230d',
+              'on-surface': '#303330',
+              'error-dim': '#821a01',
+              'surface-tint': '#855339',
+              'on-primary': '#fff7f5',
+              background: '#faf9f6',
+              'surface-container-highest': '#e1e3df',
+              'on-background': '#303330',
+              'on-tertiary-fixed-variant': '#576c52',
+              'secondary-dim': '#594d74',
+              'on-error': '#fff7f6',
+              error: '#aa371c',
+              'on-secondary': '#fdf7ff',
+              tertiary: '#50654b',
+              'tertiary-fixed-dim': '#d4eccc',
+              'surface-container': '#eeeeea',
+              'surface-container-lowest': '#ffffff',
+              'tertiary-container': '#e3fbda',
+              'primary-dim': '#77472e',
+              'secondary-fixed': '#eaddff',
+              'error-container': '#fa7150',
+              'on-tertiary-fixed': '#3b4f37',
+              'outline-variant': '#b1b2af',
+              'inverse-on-surface': '#9d9d9a',
+              surface: '#faf9f6',
+              'surface-variant': '#e1e3df',
+              primary: '#855339',
+              'secondary-fixed-dim': '#ddcdfc',
+              'primary-fixed-dim': '#edad8d',
+              'on-secondary-fixed': '#45395f',
+              outline: '#797b78',
+              'on-secondary-fixed-variant': '#62557d',
+              'inverse-surface': '#0d0f0d',
+              'tertiary-dim': '#445840',
+              'tertiary-fixed': '#e3fbda',
+              'secondary-container': '#eaddff',
+              'primary-container': '#fdbb9a',
+              secondary: '#655981',
+              'on-tertiary-container': '#4c6148',
+              'inverse-primary': '#fdbb9a',
+              'on-primary-container': '#63371f',
+              'surface-container-high': '#e8e8e4',
+              'surface-container-low': '#f4f4f0',
+              'surface-dim': '#d9dbd6',
+              'on-tertiary': '#eaffe2'
+            },
+            borderRadius: {
+              DEFAULT: '1rem',
+              lg: '2rem',
+              xl: '3rem',
+              full: '9999px'
+            },
+            spacing: {},
+            fontFamily: {
+              headline: ['Noto Serif'],
+              body: ['Plus Jakarta Sans'],
+              label: ['Plus Jakarta Sans']
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+    <header class="fixed top-0 z-50 flex h-16 w-full items-center justify-between px-6 glass-nav shadow-none transition-all duration-300 ease-out">
+      <button class="flex items-center justify-center rounded-full p-2 text-[#855339] transition-opacity duration-300 ease-out hover:bg-surface-container hover:opacity-70" aria-label="Home">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0">home</span>
+      </button>
+      <div class="font-headline text-xl font-normal tracking-tight text-[#855339]">Finding Calm</div>
+      <div class="w-10"></div>
+    </header>
 
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Finding Calm: The Full Journey</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
- tailwind.config = {
- darkMode: "class",
- theme: {
- extend: {
- "colors": {
- "on-secondary-container": "#584b73",
- "surface-bright": "#faf9f6",
- "primary-fixed": "#fdbb9a",
- "on-error-container": "#671200",
- "on-surface-variant": "#5d605c",
- "on-primary-fixed-variant": "#6d3f27",
- "on-primary-fixed": "#4b230d",
- "on-surface": "#303330",
- "error-dim": "#821a01",
- "surface-tint": "#855339",
- "on-primary": "#fff7f5",
- "background": "#faf9f6",
- "surface-container-highest": "#e1e3df",
- "on-background": "#303330",
- "on-tertiary-fixed-variant": "#576c52",
- "secondary-dim": "#594d74",
- "on-error": "#fff7f6",
- "error": "#aa371c",
- "on-secondary": "#fdf7ff",
- "tertiary": "#50654b",
- "tertiary-fixed-dim": "#d4eccc",
- "surface-container": "#eeeeea",
- "surface-container-lowest": "#ffffff",
- "tertiary-container": "#e3fbda",
- "primary-dim": "#77472e",
- "secondary-fixed": "#eaddff",
- "error-container": "#fa7150",
- "on-tertiary-fixed": "#3b4f37",
- "outline-variant": "#b1b2af",
- "inverse-on-surface": "#9d9d9a",
- "surface": "#faf9f6",
- "surface-variant": "#e1e3df",
- "primary": "#855339",
- "secondary-fixed-dim": "#ddcdfc",
- "primary-fixed-dim": "#edad8d",
- "on-secondary-fixed": "#45395f",
- "outline": "#797b78",
- "on-secondary-fixed-variant": "#62557d",
- "inverse-surface": "#0d0f0d",
- "tertiary-dim": "#445840",
- "tertiary-fixed": "#e3fbda",
- "secondary-container": "#eaddff",
- "primary-container": "#fdbb9a",
- "secondary": "#655981",
- "on-tertiary-container": "#4c6148",
- "inverse-primary": "#fdbb9a",
- "on-primary-container": "#63371f",
- "surface-container-high": "#e8e8e4",
- "surface-container-low": "#f4f4f0",
- "surface-dim": "#d9dbd6",
- "on-tertiary": "#eaffe2"
- },
- "borderRadius": {
- "DEFAULT": "1rem",
- "lg": "2rem",
- "xl": "3rem",
- "full": "9999px"
- },
- "spacing": {},
- "fontFamily": {
- "headline": ["Noto Serif"],
- "body": ["Plus Jakarta Sans"],
- "label": ["Plus Jakarta Sans"]
- }
- },
- },
- }
- </script>
-<style>
- .glass-nav {
- background-color: rgba(250, 249, 246, 0.85);
- backdrop-filter: blur(12px);
- -webkit-backdrop-filter: blur(12px);
- }
- .ambient-shadow {
- box-shadow: 0px 10px 40px -5px rgba(48, 51, 48, 0.06);
- }
- .warmth-gradient {
- background: linear-gradient(135deg, #855339 0%, #fdbb9a 100%);
- }
- .inner-glow {
- box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
- }
- </style>
-<style>
- body {
- min-height: max(884px, 100dvh);
- }
- </style>
- </head>
-<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container pt-16">
-<!-- TopAppBar -->
-<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 h-16 glass-nav shadow-none transition-all duration-300 ease-out">
-<button class="text-[#855339] hover:opacity-70 transition-opacity ease-out duration-300 flex items-center justify-center p-2 rounded-full hover:bg-surface-container">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
-</button>
-<div class="text-xl font-headline font-normal tracking-tight text-[#855339]">
- Finding Calm
- </div>
-<div class="w-10"></div> <!-- Spacer for balance -->
-</header>
-<!-- 1. Hero Section -->
-<section class="px-6 py-12 flex flex-col items-center text-center mt-4">
-<div class="w-full max-w-sm rounded-lg overflow-hidden ambient-shadow mb-8 aspect-square relative bg-surface-container-low flex items-center justify-center">
-<img alt="Parents with baby" class="absolute inset-0 w-full h-full object-cover opacity-90 rounded-lg" data-alt="soft warm illustration of a mother and father holding a sleeping baby in a serene dusk-lit nursery setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwO6nRlrNKMuN8DmSEybGHzESqZXB-lT-9F-x_epMnk-kelzF48s1Z895hr2HrcMooDpQIsJT5Z6-bz5Z3ufIhHp5AomsMrBZ_gbtFqP4cK2HFEpTSBF4ag8izdC7S0U-NAKNUEmuFLS98EmN1KrW_jbTRRXH3dWhx5mzACUqH8IeGXpytjXpPQ1ZExvSet7cuuexsqwd3P7bkUoWsisQa9oTRRnFXzziladVHP4MBlcRvgtcyjzg6Z8fqhi3KIiY3VgOiT2MW6En-"/>
-<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent opacity-60"></div>
-</div>
-<h1 class="font-headline text-4xl md:text-5xl font-normal tracking-tight text-on-surface mb-6 leading-tight">
- Finding Calm<br/>in the Chaos.
- </h1>
-<button class="bg-primary text-on-primary rounded-full px-8 py-4 font-label text-base font-medium flex items-center gap-3 inner-glow hover:opacity-90 transition-opacity duration-300 ease-out ambient-shadow group mt-2">
-<span class="material-symbols-outlined group-hover:scale-110 transition-transform duration-300" style="font-variation-settings: 'FILL' 1;">play_circle</span>
- Hear the Difference
- </button>
-</section>
-<!-- 2. Story Section -->
-<section class="px-8 py-20 bg-surface-container-low mt-8 rounded-lg mx-4">
-<div class="max-w-md mx-auto text-center">
-<span class="material-symbols-outlined text-primary/40 text-4xl mb-6 block" style="font-variation-settings: 'FILL' 1;">format_quote</span>
-<p class="font-headline text-xl md:text-2xl leading-relaxed text-on-surface-variant font-normal">
- Before we discovered white noise... it felt impossible. The house was too quiet, and every creak woke the baby. Now, it's our reliable anchor to sleep.
- </p>
-</div>
-</section>
-<!-- 3. Science Section -->
-<section class="px-6 py-20 flex flex-col items-center text-center">
-<div class="w-20 h-20 rounded-full bg-secondary-container flex items-center justify-center mb-6 ambient-shadow">
-<span class="material-symbols-outlined text-on-secondary-container text-3xl" style="font-variation-settings: 'FILL' 0;">graphic_eq</span>
-</div>
-<h2 class="font-headline text-3xl text-on-surface mb-4">The Gentle Blanket</h2>
-<p class="font-body text-base text-on-surface-variant max-w-sm mb-8 leading-relaxed">
- White noise doesn't just block sounds; it creates a consistent acoustic envelope that mimics the womb's environment, soothing the nervous system.
- </p>
-<p class="font-label text-xs text-outline italic">
- *Based on pediatric sleep research recommending 50-60 decibels.
- </p>
-</section>
-<!-- 4. Sampler Section -->
-<section class="px-6 py-12 bg-surface-container-low rounded-lg mx-4">
-<h2 class="font-headline text-2xl text-on-surface mb-8 text-center">Curated Soundscapes</h2>
-<div class="flex flex-col gap-4">
-<!-- Card 1 -->
-<div class="bg-surface-container-lowest p-5 rounded-DEFAULT ambient-shadow flex items-center gap-4 group cursor-pointer transition-colors duration-300 hover:bg-surface-container">
-<button class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
-</button>
-<div>
-<h3 class="font-body text-lg font-semibold text-on-surface">White Noise</h3>
-<p class="font-body text-sm text-on-surface-variant">Consistent, masking fan hum.</p>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="bg-surface-container-lowest p-5 rounded-DEFAULT ambient-shadow flex items-center gap-4 group cursor-pointer transition-colors duration-300 hover:bg-surface-container">
-<button class="w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">water</span>
-</button>
-<div>
-<h3 class="font-body text-lg font-semibold text-on-surface">Ocean Waves</h3>
-<p class="font-body text-sm text-on-surface-variant">Rhythmic, deep rolling tide.</p>
-</div>
-</div>
-<!-- Card 3 -->
-<div class="bg-surface-container-lowest p-5 rounded-DEFAULT ambient-shadow flex items-center gap-4 group cursor-pointer transition-colors duration-300 hover:bg-surface-container">
-<button class="w-14 h-14 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">rainy</span>
-</button>
-<div>
-<h3 class="font-body text-lg font-semibold text-on-surface">Steady Rain</h3>
-<p class="font-body text-sm text-on-surface-variant">Soft patter on a tin roof.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- 5. Decision Section -->
-<section class="px-6 py-20">
-<h2 class="font-headline text-3xl text-on-surface mb-10 text-center">How to use it tonight</h2>
-<div class="flex flex-col gap-6">
-<!-- App Card -->
-<div class="bg-surface-container-low p-6 rounded-lg relative overflow-hidden">
-<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
-<h3 class="font-headline text-xl text-on-surface mb-2">The App Route</h3>
-<p class="font-body text-sm text-on-surface-variant mb-4">Immediate, travel-friendly, but ties up your device.</p>
-<div class="flex gap-2 flex-wrap">
-<span class="bg-surface-container-lowest px-3 py-1 rounded-full font-label text-xs text-on-surface ambient-shadow">Instant Setup</span>
-<span class="bg-surface-container-lowest px-3 py-1 rounded-full font-label text-xs text-on-surface ambient-shadow">Portable</span>
-</div>
-</div>
-<!-- Machine Card -->
-<div class="bg-surface-container-low p-6 rounded-lg relative overflow-hidden">
-<div class="absolute bottom-0 right-0 w-32 h-32 bg-secondary-container/30 rounded-full blur-2xl -mr-10 -mb-10"></div>
-<h3 class="font-headline text-xl text-on-surface mb-2">Dedicated Machine</h3>
-<p class="font-body text-sm text-on-surface-variant mb-4">Reliable, deeper sound profiles, stays in the nursery.</p>
-<div class="flex gap-2 flex-wrap">
-<span class="bg-surface-container-lowest px-3 py-1 rounded-full font-label text-xs text-on-surface ambient-shadow">Better Bass</span>
-<span class="bg-surface-container-lowest px-3 py-1 rounded-full font-label text-xs text-on-surface ambient-shadow">Set &amp; Forget</span>
-</div>
-</div>
-</div>
-</section>
-<!-- 6. Recommendations -->
-<section class="px-6 py-12 bg-surface-bright">
-<h2 class="font-headline text-2xl text-on-surface mb-8 text-center">Curated Picks</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<!-- App 1 -->
-<div class="bg-surface-container-lowest rounded-DEFAULT p-4 ambient-shadow flex gap-4">
-<div class="w-24 h-24 rounded-DEFAULT bg-surface-container overflow-hidden shrink-0">
-<img alt="App screenshot" class="w-full h-full object-cover" data-alt="minimalist modern smartphone displaying a calm blue sleep app interface on a soft white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgkJrz0hEP2YEIf-yEqPnIVjwrzsRyEce_-9lTH9JwBhcsZ_iRb1J8L192HFrE97l-l40AzxoDxx45qVkVsTjcPD_D4yJ9GYCVmQ6UBNyKXuT4WMjGG08cArEtl9HCdii_I6LEIjQr0U9-R9MbasSBN7oU064G0cJIeOJxkulIQECtcd3E2n6piMftledH0VYkjsr_nK7A7NiH4Csa1Y66855Aqhg1anky_COr7WH7kpLqN_lfdDQ41UDPNraoytaSygVkz3d7iY2W"/>
-</div>
-<div class="flex flex-col justify-center">
-<span class="text-xs font-label text-primary font-bold mb-1 tracking-wider uppercase">App</span>
-<h3 class="font-body text-base font-semibold text-on-surface">Calm Nest</h3>
-<p class="font-label text-sm text-on-surface-variant mb-2">Free / $5 mo</p>
-<div class="flex items-center gap-1 text-tertiary">
-<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="font-label text-xs font-bold">9.2 Score</span>
-</div>
-</div>
-</div>
-<!-- Machine 1 -->
-<div class="bg-surface-container-lowest rounded-DEFAULT p-4 ambient-shadow flex gap-4">
-<div class="w-24 h-24 rounded-DEFAULT bg-surface-container overflow-hidden shrink-0">
-<img alt="Sound Machine" class="w-full h-full object-cover" data-alt="sleek white dome-shaped sound machine sitting on a light oak nightstand with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbwO64fznpQT_361Alkbpt77ClmhN5vO8CjV07Qeux0p85Uasu4Fw83jlh5wVYQKxx-SenndrssW2Ht1v96sfqr0nbK15iv_sfEZcqGP21FK372N4pVhV3aPqCP8gluLP9iACYjLvwzQ004LehpaY583CeUZYTIPgXeoLMWlh1Qw4QMgI2b-KkE467u9A2-nax0yiIGwfIB0swxPQYO0JVpAA4zs6njzoMTfgoxsD6nhiJrY3o2bBybwZ1LDcuPhpKn2M6XQCP12g7"/>
-</div>
-<div class="flex flex-col justify-center">
-<span class="text-xs font-label text-secondary font-bold mb-1 tracking-wider uppercase">Machine</span>
-<h3 class="font-body text-base font-semibold text-on-surface">Hatch Rest</h3>
-<p class="font-label text-sm text-on-surface-variant mb-2">$69.00</p>
-<div class="flex items-center gap-1 text-tertiary">
-<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="font-label text-xs font-bold">9.8 Score</span>
-</div>
-</div>
-</div>
-<!-- App 2 -->
-<div class="bg-surface-container-lowest rounded-DEFAULT p-4 ambient-shadow flex gap-4">
-<div class="w-24 h-24 rounded-DEFAULT bg-surface-container overflow-hidden shrink-0">
-<img alt="App screenshot" class="w-full h-full object-cover" data-alt="smartphone showing a dark mode meditation app with simple typography resting on linen sheets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ65n6OHaXMvW_pkH0Zun2IayBN3A1ywypFbDC1kW7sViMr7-Yu9y2QP-VFRA4dBOJxg-fi3cmYmk5YpHy8K1nzG6SUSktmeG4QrvpENAgOMBw9llXtGGsTy306Kzd7-OcpS4AjEi-uKQmXPtux3FTzRlDJSaSQRxc6FLlNi8OHVLe6oyaB8iHXKhlCiPDpXLd1-rCrVYFnyAYYAvBk3ku-4B6jjGRMuVgTlXu93WTiaCgUquHdPlai7exCSftJsmf4KxM_htFeoda"/>
-</div>
-<div class="flex flex-col justify-center">
-<span class="text-xs font-label text-primary font-bold mb-1 tracking-wider uppercase">App</span>
-<h3 class="font-body text-base font-semibold text-on-surface">Deep Sleep</h3>
-<p class="font-label text-sm text-on-surface-variant mb-2">$2.99 one-time</p>
-<div class="flex items-center gap-1 text-tertiary">
-<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="font-label text-xs font-bold">8.5 Score</span>
-</div>
-</div>
-</div>
-<!-- Machine 2 -->
-<div class="bg-surface-container-lowest rounded-DEFAULT p-4 ambient-shadow flex gap-4">
-<div class="w-24 h-24 rounded-DEFAULT bg-surface-container overflow-hidden shrink-0">
-<img alt="Portable Sound Machine" class="w-full h-full object-cover" data-alt="compact modern portable white noise machine with a small strap hanging from a crib edge in soft focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6fXq51fQh05lqL-zKVhoqy6grRoMQAqjJslMapDblA4kUbx0Syr8U0IlqBYGR38EVx0QEWelacMmS0W7q1_tcWrZRs_Lh00F0NzK399yR1DsMps3e-a-N-93ezMQTqTGOu2dgmUVDGj2JCzJbdDpF_mMy0NkugyWRPCWRrX8HcPiDIPXDSMhI3Kk014OLRESsNcupYrEd8GlTLM3xTlZyY0ZzsB3Fwhj51u36cU55ce8WJCrB0tXjXFebS1D5GSpTA5i2K0U6lhnG"/>
-</div>
-<div class="flex flex-col justify-center">
-<span class="text-xs font-label text-secondary font-bold mb-1 tracking-wider uppercase">Machine</span>
-<h3 class="font-body text-base font-semibold text-on-surface">Yogasleep Rohm</h3>
-<p class="font-label text-sm text-on-surface-variant mb-2">$29.99</p>
-<div class="flex items-center gap-1 text-tertiary">
-<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="font-label text-xs font-bold">9.0 Score</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Footer -->
-<footer class="w-full rounded-t-[2rem] bg-surface-container-low flex flex-col items-center gap-4 py-12 px-8 mt-20">
-<button class="bg-secondary-container text-on-secondary-container rounded-full px-6 py-3 font-label text-sm font-bold flex items-center gap-2 hover:bg-[#ddcdfc] transition-colors duration-300 ease-out">
-<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">favorite</span>
- Buy my girl a diaper
- </button>
-<p class="font-body text-sm tracking-wide text-stone-600 mt-4">
- © Finding Calm Narrative
- </p>
-</footer>
-</body></html>
+    <main>
+      <section class="mt-4 flex flex-col items-center px-6 py-12 text-center">
+        <div class="relative mb-8 aspect-square w-full max-w-sm overflow-hidden rounded-lg bg-surface-container-low ambient-shadow flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwO6nRlrNKMuN8DmSEybGHzESqZXB-lT-9F-x_epMnk-kelzF48s1Z895hr2HrcMooDpQIsJT5Z6-bz5Z3ufIhHp5AomsMrBZ_gbtFqP4cK2HFEpTSBF4ag8izdC7S0U-NAKNUEmuFLS98EmN1KrW_jbTRRXH3dWhx5mzACUqH8IeGXpytjXpPQ1ZExvSet7cuuexsqwd3P7bkUoWsisQa9oTRRnFXzziladVHP4MBlcRvgtcyjzg6Z8fqhi3KIiY3VgOiT2MW6En-" alt="Parents with baby" class="absolute inset-0 h-full w-full rounded-lg object-cover opacity-90" />
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent opacity-60"></div>
+        </div>
+        <h1 class="font-headline mb-6 text-4xl font-normal leading-tight tracking-tight text-on-surface md:text-5xl">Finding Calm<br />in the Chaos.</h1>
+        <button class="group mt-2 flex items-center gap-3 rounded-full bg-primary px-8 py-4 font-label text-base font-medium text-on-primary inner-glow ambient-shadow transition-opacity duration-300 ease-out hover:opacity-90">
+          <span class="material-symbols-outlined transition-transform duration-300 group-hover:scale-110" style="font-variation-settings: 'FILL' 1">play_circle</span>
+          Hear the Difference
+        </button>
+      </section>
+
+      <section class="mx-4 mt-8 rounded-lg bg-surface-container-low px-8 py-20">
+        <div class="mx-auto max-w-md text-center">
+          <span class="material-symbols-outlined mb-6 block text-4xl text-primary/40" style="font-variation-settings: 'FILL' 1">format_quote</span>
+          <p class="font-headline text-xl font-normal leading-relaxed text-on-surface-variant md:text-2xl">Before we discovered white noise... it felt impossible. The house was too quiet, and every creak woke the baby. Now, it's our reliable anchor to sleep.</p>
+        </div>
+      </section>
+
+      <section class="flex flex-col items-center px-6 py-20 text-center">
+        <div class="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-secondary-container ambient-shadow">
+          <span class="material-symbols-outlined text-3xl text-on-secondary-container" style="font-variation-settings: 'FILL' 0">graphic_eq</span>
+        </div>
+        <h2 class="font-headline mb-4 text-3xl text-on-surface">The Gentle Blanket</h2>
+        <p class="mb-8 max-w-sm font-body text-base leading-relaxed text-on-surface-variant">White noise doesn't just block sounds; it creates a consistent acoustic envelope that mimics the womb's environment, soothing the nervous system.</p>
+        <p class="font-label text-xs italic text-outline">*Based on pediatric sleep research recommending 50-60 decibels.</p>
+      </section>
+
+      <section class="mx-4 rounded-lg bg-surface-container-low px-6 py-12">
+        <h2 class="font-headline mb-8 text-center text-2xl text-on-surface">Curated Soundscapes</h2>
+        <div class="flex flex-col gap-4">
+          <div class="group flex cursor-pointer items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow transition-colors duration-300 hover:bg-surface-container">
+            <button class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
+              <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1">play_arrow</span>
+            </button>
+            <div>
+              <h3 class="font-body text-lg font-semibold text-on-surface">White Noise</h3>
+              <p class="font-body text-sm text-on-surface-variant">Consistent, masking fan hum.</p>
+            </div>
+          </div>
+          <div class="group flex cursor-pointer items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow transition-colors duration-300 hover:bg-surface-container">
+            <button class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container">
+              <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1">water</span>
+            </button>
+            <div>
+              <h3 class="font-body text-lg font-semibold text-on-surface">Ocean Waves</h3>
+              <p class="font-body text-sm text-on-surface-variant">Rhythmic, deep rolling tide.</p>
+            </div>
+          </div>
+          <div class="group flex cursor-pointer items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow transition-colors duration-300 hover:bg-surface-container">
+            <button class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-tertiary-container text-on-tertiary-container">
+              <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1">rainy</span>
+            </button>
+            <div>
+              <h3 class="font-body text-lg font-semibold text-on-surface">Steady Rain</h3>
+              <p class="font-body text-sm text-on-surface-variant">Soft patter on a tin roof.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-6 py-20">
+        <h2 class="font-headline mb-10 text-center text-3xl text-on-surface">How to use it tonight</h2>
+        <div class="flex flex-col gap-6">
+          <div class="relative overflow-hidden rounded-lg bg-surface-container-low p-6">
+            <div class="absolute -mr-10 -mt-10 right-0 top-0 h-32 w-32 rounded-full bg-primary-container/20 blur-2xl"></div>
+            <h3 class="font-headline mb-2 text-xl text-on-surface">The App Route</h3>
+            <p class="mb-4 font-body text-sm text-on-surface-variant">Immediate, travel-friendly, but ties up your device.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full bg-surface-container-lowest px-3 py-1 font-label text-xs text-on-surface ambient-shadow">Instant Setup</span>
+              <span class="rounded-full bg-surface-container-lowest px-3 py-1 font-label text-xs text-on-surface ambient-shadow">Portable</span>
+            </div>
+          </div>
+          <div class="relative overflow-hidden rounded-lg bg-surface-container-low p-6">
+            <div class="absolute -mr-10 -mb-10 bottom-0 right-0 h-32 w-32 rounded-full bg-secondary-container/30 blur-2xl"></div>
+            <h3 class="font-headline mb-2 text-xl text-on-surface">Dedicated Machine</h3>
+            <p class="mb-4 font-body text-sm text-on-surface-variant">Reliable, deeper sound profiles, stays in the nursery.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full bg-surface-container-lowest px-3 py-1 font-label text-xs text-on-surface ambient-shadow">Better Bass</span>
+              <span class="rounded-full bg-surface-container-lowest px-3 py-1 font-label text-xs text-on-surface ambient-shadow">Set &amp; Forget</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-surface-bright px-6 py-12">
+        <h2 class="font-headline mb-8 text-center text-2xl text-on-surface">Curated Picks</h2>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div class="flex gap-4 rounded-DEFAULT bg-surface-container-lowest p-4 ambient-shadow">
+            <div class="h-24 w-24 shrink-0 overflow-hidden rounded-DEFAULT bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgkJrz0hEP2YEIf-yEqPnIVjwrzsRyEce_-9lTH9JwBhcsZ_iRb1J8L192HFrE97l-l40AzxoDxx45qVkVsTjcPD_D4yJ9GYCVmQ6UBNyKXuT4WMjGG08cArEtl9HCdii_I6LEIjQr0U9-R9MbasSBN7oU064G0cJIeOJxkulIQECtcd3E2n6piMftledH0VYkjsr_nK7A7NiH4Csa1Y66855Aqhg1anky_COr7WH7kpLqN_lfdDQ41UDPNraoytaSygVkz3d7iY2W" alt="App screenshot" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-col justify-center">
+              <span class="mb-1 text-xs font-label font-bold uppercase tracking-wider text-primary">App</span>
+              <h3 class="font-body text-base font-semibold text-on-surface">Calm Nest</h3>
+              <p class="mb-2 font-label text-sm text-on-surface-variant">Free / $5 mo</p>
+              <div class="flex items-center gap-1 text-tertiary">
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+                <span class="font-label text-xs font-bold">9.2 Score</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4 rounded-DEFAULT bg-surface-container-lowest p-4 ambient-shadow">
+            <div class="h-24 w-24 shrink-0 overflow-hidden rounded-DEFAULT bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbwO64fznpQT_361Alkbpt77ClmhN5vO8CjV07Qeux0p85Uasu4Fw83jlh5wVYQKxx-SenndrssW2Ht1v96sfqr0nbK15iv_sfEZcqGP21FK372N4pVhV3aPqCP8gluLP9iACYjLvwzQ004LehpaY583CeUZYTIPgXeoLMWlh1Qw4QMgI2b-KkE467u9A2-nax0yiIGwfIB0swxPQYO0JVpAA4zs6njzoMTfgoxsD6nhiJrY3o2bBybwZ1LDcuPhpKn2M6XQCP12g7" alt="Sound machine" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-col justify-center">
+              <span class="mb-1 text-xs font-label font-bold uppercase tracking-wider text-secondary">Machine</span>
+              <h3 class="font-body text-base font-semibold text-on-surface">Hatch Rest</h3>
+              <p class="mb-2 font-label text-sm text-on-surface-variant">$69.00</p>
+              <div class="flex items-center gap-1 text-tertiary">
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+                <span class="font-label text-xs font-bold">9.8 Score</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4 rounded-DEFAULT bg-surface-container-lowest p-4 ambient-shadow">
+            <div class="h-24 w-24 shrink-0 overflow-hidden rounded-DEFAULT bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ65n6OHaXMvW_pkH0Zun2IayBN3A1ywypFbDC1kW7sViMr7-Yu9y2QP-VFRA4dBOJxg-fi3cmYmk5YpHy8K1nzG6SUSktmeG4QrvpENAgOMBw9llXtGGsTy306Kzd7-OcpS4AjEi-uKQmXPtux3FTzRlDJSaSQRxc6FLlNi8OHVLe6oyaB8iHXKhlCiPDpXLd1-rCrVYFnyAYYAvBk3ku-4B6jjGRMuVgTlXu93WTiaCgUquHdPlai7exCSftJsmf4KxM_htFeoda" alt="App screenshot" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-col justify-center">
+              <span class="mb-1 text-xs font-label font-bold uppercase tracking-wider text-primary">App</span>
+              <h3 class="font-body text-base font-semibold text-on-surface">Deep Sleep</h3>
+              <p class="mb-2 font-label text-sm text-on-surface-variant">$2.99 one-time</p>
+              <div class="flex items-center gap-1 text-tertiary">
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+                <span class="font-label text-xs font-bold">8.5 Score</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4 rounded-DEFAULT bg-surface-container-lowest p-4 ambient-shadow">
+            <div class="h-24 w-24 shrink-0 overflow-hidden rounded-DEFAULT bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6fXq51fQh05lqL-zKVhoqy6grRoMQAqjJslMapDblA4kUbx0Syr8U0IlqBYGR38EVx0QEWelacMmS0W7q1_tcWrZRs_Lh00F0NzK399yR1DsMps3e-a-N-93ezMQTqTGOu2dgmUVDGj2JCzJbdDpF_mMy0NkugyWRPCWRrX8HcPiDIPXDSMhI3Kk014OLRESsNcupYrEd8GlTLM3xTlZyY0ZzsB3Fwhj51u36cU55ce8WJCrB0tXjXFebS1D5GSpTA5i2K0U6lhnG" alt="Portable sound machine" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-col justify-center">
+              <span class="mb-1 text-xs font-label font-bold uppercase tracking-wider text-secondary">Machine</span>
+              <h3 class="font-body text-base font-semibold text-on-surface">Yogasleep Rohm</h3>
+              <p class="mb-2 font-label text-sm text-on-surface-variant">$29.99</p>
+              <div class="flex items-center gap-1 text-tertiary">
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+                <span class="font-label text-xs font-bold">9.0 Score</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-20 flex w-full flex-col items-center gap-4 rounded-t-[2rem] bg-surface-container-low px-8 py-12">
+      <button class="flex items-center gap-2 rounded-full bg-secondary-container px-6 py-3 font-label text-sm font-bold text-on-secondary-container transition-colors duration-300 ease-out hover:bg-[#ddcdfc]">
+        <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">favorite</span>
+        Buy my girl a diaper
+      </button>
+      <div class="footer-links">
+        <a href="legal/privacy.html">Privacy</a>
+        <a href="legal/disclosure.html">Disclosure</a>
+        <a href="legal/imprint.html">Imprint</a>
+      </div>
+      <p class="mt-4 font-body text-sm tracking-wide text-stone-600">© Finding Calm Narrative</p>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

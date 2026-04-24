@@ -1,25 +1,35 @@
 # pro-white-noise
 
-Current state: this repo is now aligned to the final Google Stitch mobile design Ray selected as the implementation baseline.
+Static website prototype for the selected "Finding Calm" baby white-noise landing page.
 
-## What this currently is
+## Structure
 
-A static landing page implementation of the selected "Finding Calm" design for a baby white-noise website.
+- `index.html` — main landing page
+- `assets/css/styles.css` — shared local styles for the site and legal pages
+- `assets/js/main.js` — local JavaScript entry point
+- `assets/images/` — local images for the main page
+- `assets/audio/` — local audio files for the sampler
+- `legal/` — privacy, disclosure, and imprint pages
+- `docs/` — research and project notes
+- `TASKS.md` — short implementation checklist for v1
 
-## Current structure
+## Run locally
 
-- `index.html` — the exact selected Stitch-based design implementation
-- `styles.css` — legacy stylesheet from the previous prototype, currently no longer used by `index.html`
-- `reviews/design-01-editorial-serenity.html` — older design review artifact
-- `main.py` / `pyproject.toml` — leftover scaffolding from the earlier prototype stage
+From the project directory:
 
-## Notes
+```bash
+python3 -m http.server 4173 --bind 0.0.0.0
+```
 
-The current page relies on:
-- Tailwind via CDN
-- Google Fonts
-- externally hosted image assets referenced directly in the HTML
+Then open:
 
-## Next likely cleanup step
+- `http://localhost:4173`
+- or from Ray's local network: `http://192.168.2.215:4173`
 
-If desired, the next pass should remove obsolete prototype files and restructure this into a cleaner production repo with separated assets, real content, and interactive behavior.
+## Current status
+
+This is still a local prototype. The selected Stitch design is now the baseline. Real audio, localized assets, disclaimers, legal pages, and research-backed recommendation content are being added incrementally.
+
+## Planned deployment direction
+
+This repo is being prepared for simple static deployment later via Cloudflare Pages, Netlify, or Vercel.
