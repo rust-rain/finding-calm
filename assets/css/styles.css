@@ -181,19 +181,6 @@ button {
   padding-left: 1.25rem;
 }
 
-.instruction-card {
-  background: color-mix(in srgb, var(--primary-container) 20%, var(--surface-container-lowest));
-  border-color: color-mix(in srgb, var(--primary) 22%, transparent);
-}
-
-.instruction-kicker {
-  color: var(--primary-dim);
-}
-
-.instruction-list {
-  color: var(--on-surface);
-}
-
 @media (prefers-color-scheme: dark) {
   body {
     background: #121314;
@@ -206,19 +193,6 @@ button {
 
   .audio-card.is-active {
     background: rgba(253, 187, 154, 0.14);
-  }
-
-  .instruction-card {
-    background: rgba(253, 187, 154, 0.12);
-    border-color: rgba(253, 187, 154, 0.35);
-  }
-
-  .instruction-kicker {
-    color: #ffd7bf;
-  }
-
-  .instruction-list {
-    color: #f3ede4;
   }
 
   .legal-card {
