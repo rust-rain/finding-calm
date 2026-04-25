@@ -85,6 +85,57 @@ button {
   margin: 0 auto;
 }
 
+.audio-card {
+  border: 1px solid transparent;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.audio-card:hover {
+  transform: translateY(-1px);
+}
+
+.audio-card.is-active {
+  border-color: color-mix(in srgb, var(--primary) 25%, transparent);
+  background: color-mix(in srgb, var(--primary-container) 22%, white);
+  box-shadow: 0 16px 40px -18px rgba(133, 83, 57, 0.45);
+}
+
+.audio-toggle {
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.audio-card.is-active .audio-toggle {
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: scale(1.03);
+}
+
+.audio-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.audio-state {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--primary-dim);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .footer-links {
   display: flex;
   gap: 1rem;

@@ -101,10 +101,10 @@
           <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent opacity-60"></div>
         </div>
         <h1 class="font-headline mb-6 text-4xl font-normal leading-tight tracking-tight text-on-surface md:text-5xl">Finding Calm<br />in the Chaos.</h1>
-        <button class="group mt-2 flex items-center gap-3 rounded-full bg-primary px-8 py-4 font-label text-base font-medium text-on-primary inner-glow ambient-shadow transition-opacity duration-300 ease-out hover:opacity-90">
+        <a href="#sampler" class="group mt-2 flex items-center gap-3 rounded-full bg-primary px-8 py-4 font-label text-base font-medium text-on-primary inner-glow ambient-shadow transition-opacity duration-300 ease-out hover:opacity-90">
           <span class="material-symbols-outlined transition-transform duration-300 group-hover:scale-110" style="font-variation-settings: 'FILL' 1">play_circle</span>
           Hear the Difference
-        </button>
+        </a>
       </section>
 
       <section class="mx-4 mt-8 rounded-lg bg-surface-container-low px-8 py-20">
@@ -123,36 +123,48 @@
         <p class="font-label text-xs italic text-outline">*Based on pediatric sleep research recommending 50-60 decibels.</p>
       </section>
 
-      <section class="mx-4 rounded-lg bg-surface-container-low px-6 py-12">
-        <h2 class="font-headline mb-8 text-center text-2xl text-on-surface">Curated Soundscapes</h2>
+      <section id="sampler" class="mx-4 rounded-lg bg-surface-container-low px-6 py-12">
+        <div class="mb-8 text-center">
+          <h2 class="font-headline mb-3 text-2xl text-on-surface">Curated Soundscapes</h2>
+          <p class="mx-auto max-w-lg font-body text-sm leading-relaxed text-on-surface-variant">Three built-in local samples for a quick nursery sound check. Only one preview plays at a time so you can compare them cleanly.</p>
+        </div>
+        <p class="sr-only" aria-live="polite" data-audio-status>Audio sampler ready.</p>
         <div class="flex flex-col gap-4">
-          <div class="group flex cursor-pointer items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow transition-colors duration-300 hover:bg-surface-container">
-            <button class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
-              <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1">play_arrow</span>
+          <article class="audio-card group flex items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow" data-audio-card data-title="White Noise" data-icon="play_arrow">
+            <button class="audio-toggle flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container" data-audio-toggle aria-label="Play White Noise" aria-pressed="false" type="button">
+              <span class="material-symbols-outlined text-2xl" data-audio-icon style="font-variation-settings: 'FILL' 1">play_arrow</span>
             </button>
-            <div>
+            <div class="audio-meta">
               <h3 class="font-body text-lg font-semibold text-on-surface">White Noise</h3>
-              <p class="font-body text-sm text-on-surface-variant">Consistent, masking fan hum.</p>
+              <p class="font-body text-sm text-on-surface-variant">Consistent fan-style masking noise for steady room coverage.</p>
+              <span class="audio-state" data-audio-state>Tap to preview</span>
             </div>
-          </div>
-          <div class="group flex cursor-pointer items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow transition-colors duration-300 hover:bg-surface-container">
-            <button class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container">
-              <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1">water</span>
+            <audio preload="metadata" src="assets/audio/white-noise-fan.wav"></audio>
+          </article>
+
+          <article class="audio-card group flex items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow" data-audio-card data-title="Ocean Waves" data-icon="water">
+            <button class="audio-toggle flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container" data-audio-toggle aria-label="Play Ocean Waves" aria-pressed="false" type="button">
+              <span class="material-symbols-outlined text-2xl" data-audio-icon style="font-variation-settings: 'FILL' 1">water</span>
             </button>
-            <div>
+            <div class="audio-meta">
               <h3 class="font-body text-lg font-semibold text-on-surface">Ocean Waves</h3>
-              <p class="font-body text-sm text-on-surface-variant">Rhythmic, deep rolling tide.</p>
+              <p class="font-body text-sm text-on-surface-variant">Slow rolling surf with a softer low-end feel.</p>
+              <span class="audio-state" data-audio-state>Tap to preview</span>
             </div>
-          </div>
-          <div class="group flex cursor-pointer items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow transition-colors duration-300 hover:bg-surface-container">
-            <button class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-tertiary-container text-on-tertiary-container">
-              <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1">rainy</span>
+            <audio preload="metadata" src="assets/audio/ocean-waves-loop.wav"></audio>
+          </article>
+
+          <article class="audio-card group flex items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow" data-audio-card data-title="Steady Rain" data-icon="rainy">
+            <button class="audio-toggle flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-tertiary-container text-on-tertiary-container" data-audio-toggle aria-label="Play Steady Rain" aria-pressed="false" type="button">
+              <span class="material-symbols-outlined text-2xl" data-audio-icon style="font-variation-settings: 'FILL' 1">rainy</span>
             </button>
-            <div>
+            <div class="audio-meta">
               <h3 class="font-body text-lg font-semibold text-on-surface">Steady Rain</h3>
-              <p class="font-body text-sm text-on-surface-variant">Soft patter on a tin roof.</p>
+              <p class="font-body text-sm text-on-surface-variant">Fine rain texture with light droplets for a gentler preview.</p>
+              <span class="audio-state" data-audio-state>Tap to preview</span>
             </div>
-          </div>
+            <audio preload="metadata" src="assets/audio/steady-rain-soft.wav"></audio>
+          </article>
         </div>
       </section>
 
