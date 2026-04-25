@@ -28,8 +28,14 @@ Then open:
 
 ## Current status
 
-This is still a local prototype. The selected Stitch design is now the baseline. Real audio, localized assets, disclaimers, legal pages, and research-backed recommendation content are being added incrementally.
+This is still a local prototype. The selected Stitch design is now the baseline, local audio previews are wired up, and the landing page now includes visible prototype/disclaimer messaging. Recommendation cards on the main page are still intentionally placeholders until they are swapped with researched real products.
+
+## Research and planning docs
+
+- `docs/research-apps.md` — real app shortlist and tradeoff notes
+- `docs/research-products.md` — real sound-machine shortlist and tradeoff notes
+- `docs/deployment-prep.md` — static-hosting and pre-launch checklist
 
 ## Planned deployment direction
 
-This repo is being prepared for simple static deployment later via Cloudflare Pages, Netlify, or Vercel.
+This repo is being prepared for simple static deployment later via Cloudflare Pages, Netlify, or Vercel. For the current prototype, the repo root can be published directly as a static site with no required build step.
