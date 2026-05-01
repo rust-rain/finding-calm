@@ -32,9 +32,10 @@ This is a near-launch static V1. The selected design is the baseline, local audi
 
 A few real launch blockers still remain before public release:
 - final production domain
+- GitHub remote connected to the deployment service
 - completed imprint details
 - completed privacy-controller / host / analytics details
-- final verification of outbound and affiliate links
+- final verification of outbound links
 
 ## Research and planning docs
 
@@ -44,4 +45,4 @@ A few real launch blockers still remain before public release:
 
 ## Planned deployment direction
 
-This repo is being prepared for simple static deployment later via Cloudflare Pages, Netlify, or Vercel. For the current prototype, the repo root can be published directly as a static site with no required build step.
+Recommended V1 deployment: Cloudflare Pages connected to GitHub. Publish from the `main` branch unless Ray chooses a separate `production` branch. Build command: none. Output directory: repository root (`/`). The `_headers` file adds basic security headers and long-lived asset caching for Cloudflare Pages.

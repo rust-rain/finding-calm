@@ -12,6 +12,8 @@ This file tracks the concrete remaining work before a public V1 launch.
 
 ## Task 1 — Remove affiliate behavior and commercial framing
 
+**Status:** Mostly complete in the repo. Final pre-launch check still needed after the production URL and outbound links are confirmed.
+
 **Goal:** Make V1 feel trustworthy and useful, not monetized.
 
 **Work:**
@@ -27,6 +29,8 @@ This file tracks the concrete remaining work before a public V1 launch.
 - Main page copy does not create suspicion that recommendations are paid placements.
 
 ## Task 2 — Choose production deployment service and branch
+
+**Status:** Partially complete. Recommended service is Cloudflare Pages and default production branch is `main`; GitHub remote/deployment connection still needs to be configured.
 
 **Goal:** Decide the exact Git-based deployment path before public launch.
 
@@ -45,6 +49,8 @@ This file tracks the concrete remaining work before a public V1 launch.
 - A non-production change can be previewed safely before becoming public.
 
 ## Task 3 — Configure static hosting
+
+**Status:** Partially complete. Static hosting settings are documented and Cloudflare Pages `_headers` is added; actual provider setup still needs the GitHub remote and Cloudflare project.
 
 **Goal:** Publish the static site with minimal moving parts.
 
@@ -94,6 +100,8 @@ This file tracks the concrete remaining work before a public V1 launch.
 - Footer links to all legal pages and all legal pages render correctly.
 
 ## Task 6 — Add privacy-friendly analytics, or explicitly defer it
+
+**Status:** Deferred for V1 unless Ray explicitly changes this before launch.
 
 **Goal:** Learn from visitor behavior without compromising trust.
 

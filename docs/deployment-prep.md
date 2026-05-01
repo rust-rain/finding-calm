@@ -1,6 +1,6 @@
 # Deployment prep notes
 
-Last updated: 2026-04-26
+Last updated: 2026-05-01
 
 This project is now close to a credible public V1, but it still has a few real launch blockers that depend on final domain and legal details.
 
@@ -9,7 +9,7 @@ This project is now close to a credible public V1, but it still has a few real l
 - Local CSS, JavaScript, images, and audio files under `assets/`
 - Additional legal pages under `legal/`
 - No backend or database requirements
-- Clearer recommendation framing, safety language, and affiliate disclosure placement
+- Clearer recommendation framing, safety language, and no-affiliate V1 disclosure placement
 - Basic SEO/publication metadata added directly in the page
 - Analytics event hooks prepared in JavaScript without forcing a provider yet
 
@@ -17,11 +17,11 @@ This project is now close to a credible public V1, but it still has a few real l
 - Replace the placeholder canonical domain `https://findingcalm.parent/` with the real production domain everywhere.
 - Complete the imprint with real operator details.
 - Complete the privacy policy with the real data controller, host, and analytics provider details.
-- Decide whether affiliate links are actually live at launch and confirm the disclosure copy matches reality.
+- V1 decision: no affiliate links, paid placements, or sponsorship links. Re-check that this remains true before publishing.
 - Re-verify outbound links one final time before publishing.
 
 ## Recommended analytics approach for V1
-Recommended default: **Plausible** or **self-hosted Umami**, only if Ray actually wants usage data from day one.
+Recommended default: **defer analytics for V1** unless Ray explicitly wants usage data from day one. If enabled, use Plausible, Cloudflare Web Analytics, or self-hosted Umami.
 
 Why:
 - lightweight and privacy-conscious
@@ -39,7 +39,7 @@ Suggested first metrics to care about:
 - which recommendation links get clicked
 - whether people reach recommendation rows and interact with them
 
-If analytics are not essential on day one, the cleanest move is to launch with no analytics first and add Plausible later together with a small privacy-policy update.
+Current V1 choice: analytics are deferred unless Ray decides otherwise before launch. If analytics are added later, update the privacy page in the same change.
 
 ## Recommended host
 ### Cloudflare Pages
@@ -53,18 +53,19 @@ Why:
 - no backend complexity to manage
 
 ## Clean launch path
-1. Push the repo to GitHub.
+1. Push the repo to GitHub and confirm the remote is connected.
 2. Create a Cloudflare Pages project connected to the repo.
-3. Deploy with:
+3. Use the selected production branch, defaulting to `main` unless Ray chooses `production`.
+4. Deploy with:
    - build command: none
    - output directory: `/`
-4. Attach the real custom domain.
-5. Ensure HTTPS is active.
-6. Replace all placeholder canonical/OG URLs with the final domain.
-7. Fill legal pages with final real-world details.
-8. Optionally add Plausible or Umami and update the privacy page accordingly.
-9. Re-test on mobile and desktop.
-10. Publish.
+5. Attach the real custom domain.
+6. Ensure HTTPS is active.
+7. Replace all placeholder canonical/OG URLs with the final domain.
+8. Fill legal pages with final real-world details.
+9. Keep analytics disabled for V1 unless Ray explicitly enables a privacy-friendly provider.
+10. Re-test on mobile and desktop.
+11. Publish.
 
 ## Final pre-launch checklist
 - [ ] real domain chosen and connected
@@ -73,12 +74,12 @@ Why:
 - [ ] favicon displays correctly
 - [ ] imprint completed
 - [ ] privacy page completed
-- [ ] disclosure matches actual affiliate behavior
+- [ ] disclosure confirms no affiliate links, paid placements, or sponsorship links in V1
 - [ ] all outbound links rechecked
 - [ ] audio samples load and play on mobile
 - [ ] recommendation rows feel usable on a small screen
 - [ ] final spelling/copy sweep done
-- [ ] analytics decision made
+- [x] analytics decision made: deferred for V1 unless Ray explicitly changes it
 
 ## Optional but sensible after launch
 - add a custom social preview image instead of reusing the hero image
