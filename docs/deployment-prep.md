@@ -1,49 +1,87 @@
 # Deployment prep notes
 
-Last updated: 2026-04-25
+Last updated: 2026-04-26
 
-This project is still a local prototype, but it is close to a small static-site V1.
+This project is now close to a credible public V1, but it still has a few real launch blockers that depend on final domain and legal details.
 
-## What is already compatible with static hosting
+## What is already good enough for a static V1
 - Plain `index.html`
 - Local CSS, JavaScript, images, and audio files under `assets/`
 - Additional legal pages under `legal/`
 - No backend or database requirements
+- Clearer recommendation framing, safety language, and affiliate disclosure placement
+- Basic SEO/publication metadata added directly in the page
+- Analytics event hooks prepared in JavaScript without forcing a provider yet
 
-## Pre-launch checklist
-- Replace recommendation placeholders on the landing page with researched real products/apps.
-- Re-verify all product names, prices, subscription terms, and platform support before publishing.
-- Add a final affiliate/disclosure review if monetized outbound links are introduced.
-- Compress images and audio if page weight becomes a concern.
-- Add favicon, social preview image, and final metadata.
-- Review copy for medical-risk language and ensure guidance stays informational, not diagnostic.
-- Add analytics only if actually needed, and update privacy language if that happens.
+## Current launch blockers
+- Replace the placeholder canonical domain `https://findingcalm.parent/` with the real production domain everywhere.
+- Complete the imprint with real operator details.
+- Complete the privacy policy with the real data controller, host, and analytics provider details.
+- Decide whether affiliate links are actually live at launch and confirm the disclosure copy matches reality.
+- Re-verify outbound links one final time before publishing.
 
-## Static hosting options
+## Recommended analytics approach for V1
+Recommended default: **Plausible** or **self-hosted Umami**, only if Ray actually wants usage data from day one.
+
+Why:
+- lightweight and privacy-conscious
+- no complex consent banner pressure in the simplest cookieless setup
+- enough for an early content site
+- fits the static architecture
+
+Prepared event hooks in `assets/js/main.js`:
+- `audio_play`
+- `audio_stop`
+- `outbound_click`
+
+Suggested first metrics to care about:
+- which sample sounds are played most
+- which recommendation links get clicked
+- whether people reach recommendation rows and interact with them
+
+If analytics are not essential on day one, the cleanest move is to launch with no analytics first and add Plausible later together with a small privacy-policy update.
+
+## Recommended host
 ### Cloudflare Pages
-- Best fit if the site stays fully static and you want easy CDN delivery.
-- Deploy by connecting the repo and setting the output directory to the repo root.
-- No build command is strictly required for the current version.
+Best fit for V1.
 
-### Netlify
-- Also a good fit for drag-and-drop or Git-based deploys.
-- Publish directory can stay as the repository root.
-- Good option if forms or redirects are added later.
+Why:
+- static hosting is first-class
+- easy Git-based deploys
+- global CDN and HTTPS by default
+- custom domain setup is straightforward
+- no backend complexity to manage
 
-### Vercel
-- Works fine for static hosting even though it is often used for framework apps.
-- Keep deployment simple: treat the repo as static files with no build step unless a future toolchain is added.
+## Clean launch path
+1. Push the repo to GitHub.
+2. Create a Cloudflare Pages project connected to the repo.
+3. Deploy with:
+   - build command: none
+   - output directory: `/`
+4. Attach the real custom domain.
+5. Ensure HTTPS is active.
+6. Replace all placeholder canonical/OG URLs with the final domain.
+7. Fill legal pages with final real-world details.
+8. Optionally add Plausible or Umami and update the privacy page accordingly.
+9. Re-test on mobile and desktop.
+10. Publish.
 
-## Local verification assumptions
-Current local preview assumption is:
+## Final pre-launch checklist
+- [ ] real domain chosen and connected
+- [ ] canonical URL updated
+- [ ] Open Graph image URL updated if needed
+- [ ] favicon displays correctly
+- [ ] imprint completed
+- [ ] privacy page completed
+- [ ] disclosure matches actual affiliate behavior
+- [ ] all outbound links rechecked
+- [ ] audio samples load and play on mobile
+- [ ] recommendation rows feel usable on a small screen
+- [ ] final spelling/copy sweep done
+- [ ] analytics decision made
 
-```bash
-python3 -m http.server 4173 --bind 0.0.0.0
-```
-
-Then open `http://localhost:4173`.
-
-## Nice next steps after V1
-- Add a tiny smoke-test script that checks all referenced local assets exist.
-- Consider replacing CDN Tailwind usage with a compiled local stylesheet for production stability.
-- Create final comparison-table content blocks driven from researched data files instead of hardcoded placeholder cards.
+## Optional but sensible after launch
+- add a custom social preview image instead of reusing the hero image
+- move away from CDN Tailwind to a compiled local stylesheet for production stability
+- add lightweight structured data later if the site expands into multiple articles or comparison content
+- add a tiny smoke test that checks asset and link references

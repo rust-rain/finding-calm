@@ -28,7 +28,13 @@ Then open:
 
 ## Current status
 
-This is still a local prototype. The selected Stitch design is now the baseline, local audio previews are wired up, and the landing page now includes visible prototype/disclaimer messaging. Recommendation cards on the main page are still intentionally placeholders until they are swapped with researched real products.
+This is a near-launch static V1. The selected design is the baseline, local audio previews are wired up, researched recommendation cards are in place, and the site now includes stronger disclosure language, legal-page structure, metadata basics, favicon support, and analytics event hooks.
+
+A few real launch blockers still remain before public release:
+- final production domain
+- completed imprint details
+- completed privacy-controller / host / analytics details
+- final verification of outbound and affiliate links
 
 ## Research and planning docs
 

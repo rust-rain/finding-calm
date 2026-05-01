@@ -1,4 +1,53 @@
-document.documentElement.classList.remove('dark');
+const themeToggle = document.querySelector('[data-theme-toggle]');
+const themeIcon = document.querySelector('[data-theme-icon]');
+const root = document.documentElement;
+const savedTheme = window.localStorage.getItem('finding-calm-theme');
+const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function getPreferredTheme() {
+  if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme;
+  return systemPrefersDark.matches ? 'dark' : 'light';
+}
+
+function applyTheme(theme, persist = true) {
+  const isDark = theme === 'dark';
+  root.classList.toggle('dark', isDark);
+  root.classList.toggle('light', !isDark);
+
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  if (themeIcon) {
+    themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+  }
+
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute('content', isDark ? '#121314' : '#faf9f6');
+  }
+
+  if (persist) {
+    window.localStorage.setItem('finding-calm-theme', theme);
+  }
+}
+
+applyTheme(getPreferredTheme(), false);
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const nextTheme = root.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme(nextTheme, true);
+  });
+}
+
+if (typeof systemPrefersDark.addEventListener === 'function') {
+  systemPrefersDark.addEventListener('change', (event) => {
+    if (window.localStorage.getItem('finding-calm-theme')) return;
+    applyTheme(event.matches ? 'dark' : 'light', false);
+  });
+}
 
 const audioCards = Array.from(document.querySelectorAll('[data-audio-card]'));
 const audioStatus = document.querySelector('[data-audio-status]');
@@ -12,6 +61,37 @@ let masterGain = null;
 let activePlayback = null;
 let activeCard = null;
 let activeFallbackAudio = null;
+
+const analyticsConfig = window.FINDING_CALM_ANALYTICS || {
+  provider: 'none',
+  enabled: false,
+};
+
+function trackEvent(name, payload = {}) {
+  const detail = {
+    name,
+    ...payload,
+    ts: new Date().toISOString(),
+  };
+
+  window.dispatchEvent(new CustomEvent('findingcalm:track', { detail }));
+
+  if (!analyticsConfig.enabled) return;
+
+  if (analyticsConfig.provider === 'plausible' && typeof window.plausible === 'function') {
+    window.plausible(name, { props: payload });
+    return;
+  }
+
+  if (analyticsConfig.provider === 'umami' && typeof window.umami?.track === 'function') {
+    window.umami.track(name, payload);
+    return;
+  }
+
+  if (analyticsConfig.provider === 'custom' && typeof analyticsConfig.handler === 'function') {
+    analyticsConfig.handler({ name, payload });
+  }
+}
 
 function setCardState(card, isActive, isPlaying) {
   const icon = card.querySelector('[data-audio-icon]');
@@ -185,6 +265,7 @@ async function toggleCard(card) {
   if (activeCard === card) {
     stopCurrentAudio();
     if (audioStatus) audioStatus.textContent = `${card.dataset.title} stopped.`;
+    trackEvent('audio_stop', { sample: card.dataset.title || 'unknown' });
     return;
   }
 
@@ -199,6 +280,11 @@ async function toggleCard(card) {
 
     activeCard = card;
     setCardState(card, true, true);
+    trackEvent('audio_play', {
+      sample: card.dataset.title || 'unknown',
+      playbackMode: startedWithWebAudio ? 'seamless_loop' : 'standard_loop',
+    });
+
     if (audioStatus) {
       audioStatus.textContent = startedWithWebAudio
         ? `${card.dataset.title} is now playing with a seamless crossfaded loop.`
@@ -236,6 +322,16 @@ audioCards.forEach((card) => {
       event.preventDefault();
       await toggleCard(card);
     }
+  });
+});
+
+document.querySelectorAll('[data-track]').forEach((element) => {
+  element.addEventListener('click', () => {
+    trackEvent(element.dataset.track, {
+      category: element.dataset.trackCategory || 'general',
+      label: element.dataset.trackLabel || element.textContent.trim(),
+      href: element.getAttribute('href') || '',
+    });
   });
 });
 

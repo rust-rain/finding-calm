@@ -35,6 +35,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html.dark {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   min-height: 100dvh;
@@ -70,6 +74,14 @@ button {
   background-color: rgba(250, 249, 246, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+.theme-toggle {
+  border: 1px solid transparent;
+}
+
+.theme-toggle:hover {
+  border-color: color-mix(in srgb, var(--outline) 28%, transparent);
 }
 
 .ambient-shadow {
@@ -181,26 +193,56 @@ button {
   padding-left: 1.25rem;
 }
 
+html.dark body {
+  background: #121314;
+  color: #f5f2ec;
+}
+
+html.dark .glass-nav {
+  background-color: rgba(18, 19, 20, 0.82);
+}
+
+html.dark .theme-toggle {
+  color: #fdbb9a;
+}
+
+html.dark .audio-card.is-active {
+  background: rgba(253, 187, 154, 0.14);
+}
+
+html.dark .legal-card {
+  background: #1b1d20;
+}
+
+html.dark .legal-card p,
+html.dark .legal-card li {
+  color: #ddd7cf;
+}
+
 @media (prefers-color-scheme: dark) {
-  body {
+  html:not(.light) body {
     background: #121314;
     color: #f5f2ec;
   }
 
-  .glass-nav {
+  html:not(.light) .glass-nav {
     background-color: rgba(18, 19, 20, 0.82);
   }
 
-  .audio-card.is-active {
+  html:not(.light) .theme-toggle {
+    color: #fdbb9a;
+  }
+
+  html:not(.light) .audio-card.is-active {
     background: rgba(253, 187, 154, 0.14);
   }
 
-  .legal-card {
+  html:not(.light) .legal-card {
     background: #1b1d20;
   }
 
-  .legal-card p,
-  .legal-card li {
+  html:not(.light) .legal-card p,
+  html:not(.light) .legal-card li {
     color: #ddd7cf;
   }
 }
