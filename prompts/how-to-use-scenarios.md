@@ -33,7 +33,7 @@ In every scenario, show the white noise source in a **consistent visual form**:
 ## Recommended section intro copy
 **How parents actually use white noise at home**
 
-White noise is usually not a "one special moment" tool. Parents tend to use it during the everyday situations where a calmer, steadier sound background can help: falling asleep, staying asleep, diaper changes, or settling a fussy moment.
+White noise is usually not a "one special moment" tool. Parents tend to use it during the everyday situations where a calmer, steadier sound background can help: falling asleep, staying asleep, diaper changes, settling a fussy moment, or staying settled while close to a parent during a short work session.
 
 ---
 
@@ -45,7 +45,7 @@ Show white noise as part of an active settling routine, not as a magic fix on it
 ### Image prompt
 Create a square lifestyle image in the same style as the website's first image: soft warm evening light, calm beige and natural wood tones, premium realistic family-home atmosphere, gentle depth of field, peaceful and emotionally warm.
 
-Scene: a parent stands next to a bedside baby crib (Beistellbett) in a cozy bedroom at night. The parent is holding the baby in their arms and gently swaying / bouncing to help the baby fall asleep. Next to the crib sits a small white sound machine shaped like a simple white box. The device is on and shows a subtle elegant sound-wave cue, the same visual cue that should appear in every scenario image. Keep the room tidy, calm, and believable. Do not make the image dramatic. Make it feel tender, practical, and real.
+Scene: a younger father stands next to a bedside baby crib (Beistellbett) in a cozy bedroom at night. He is holding the baby in his arms and gently swaying / bouncing to help the baby fall asleep. Next to the crib sits a small white sound machine shaped like a simple white box. The device is on and clearly shows subtle elegant sound waves next to the box, the same visual cue that should appear in every scenario image. Keep the room tidy, calm, and believable. Do not make the image dramatic. Make it feel tender, practical, and real.
 
 ### Text under image
 **Helping baby settle to sleep**  
@@ -93,11 +93,27 @@ Show this carefully: white noise supports soothing, but does not replace respond
 ### Image prompt
 Create a square lifestyle image in the same style as the website's first image: soft warm light, muted natural colors, realistic premium home scene, emotionally gentle and reassuring.
 
-Scene: a parent is holding and comforting a crying or overtired baby in a calm bedroom or nursery. The baby is upset but the scene should still feel tender, safe, and controlled rather than chaotic. A small white sound machine is visible nearby with the same subtle elegant sound-wave cue used consistently in all scenario images. The parent is actively soothing the baby with close contact and calm body language. The image should communicate support during a hard moment, not a miracle cure.
+Scene: a father is holding and comforting a crying or overtired baby in a calm bedroom or nursery. The baby is upset but the scene should still feel tender, safe, and controlled rather than chaotic. A small white sound machine is visible nearby with the same subtle elegant sound-wave cue used consistently in all scenario images. The father is actively soothing the baby with close contact and calm body language. The image should communicate support during a hard moment, not a miracle cure.
 
 ### Text under image
 **Supporting soothing during fussy moments**  
 White noise can be one calming cue during crying or overstimulation, alongside holding, feeding, or comforting your baby.
+
+---
+
+## Scenario 5 - Working while baby naps in a carrier
+
+### Purpose
+Show a realistic close-contact moment where white noise helps the baby stay settled while a parent briefly focuses on work.
+
+### Image prompt
+Create a square lifestyle image matching the website's first image style: warm gentle indoor lighting, soft neutral palette, realistic premium family photography, clean and calm composition.
+
+Scene: a parent is standing at a home standing desk and quietly working on a laptop while wearing a sleeping baby close to their chest in a soft fabric baby wrap, sling, or carrier. A small white sound machine is placed safely on the standing desk, away from the baby, and shown with the same subtle elegant sound-wave cue used in the other scenarios. The parent looks calm and focused, and the baby looks peaceful and secure. The image should communicate that steady white noise can help maintain a calm sound background while the parent concentrates for a short work session. Keep the mood tender, believable, and grounded rather than corporate or staged.
+
+### Text under image
+**Working while baby naps close to you**
+White noise can help keep the sound background steady while your baby sleeps in a wrap or carrier and you briefly focus on work.
 
 ---
 
