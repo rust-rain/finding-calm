@@ -92,6 +92,20 @@ button {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
+.hero-illustration-light,
+.hero-illustration-dark,
+.hero-illustration-overlay {
+  transition: opacity 180ms ease;
+}
+
+.hero-illustration-dark {
+  pointer-events: none;
+}
+
+.spotify-cover-panel {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
 .page-shell {
   width: min(100% - 2rem, 72rem);
   margin: 0 auto;
@@ -357,6 +371,21 @@ html.dark .jump-nav {
 }
 
 html.dark .ambient-shadow { box-shadow: var(--shadow); }
+html.dark .hero-illustration {
+  background: linear-gradient(145deg, #202428, #101214);
+}
+html.dark .hero-illustration-light { opacity: 0 !important; }
+html.dark .hero-illustration-dark { opacity: 0.96 !important; }
+html.dark .hero-illustration-overlay { opacity: 0.2 !important; }
+html.dark .spotify-cover {
+  background-image: linear-gradient(135deg, rgba(237, 163, 124, 0.34), rgba(32, 36, 40, 0.92), rgba(171, 148, 216, 0.28));
+}
+html.dark .spotify-cover-panel {
+  background-color: rgba(28, 31, 34, 0.86) !important;
+  border-color: rgba(244, 238, 231, 0.18) !important;
+}
+html.dark .spotify-cover-panel .text-outline { color: #cfc6be !important; }
+html.dark .spotify-cover-panel .text-on-surface { color: #fff7f0 !important; }
 html.dark .audio-card.is-active {
   border-color: color-mix(in srgb, var(--primary) 45%, transparent);
   background: color-mix(in srgb, var(--primary-container) 60%, var(--surface-container-lowest));
@@ -421,5 +450,20 @@ html.dark .legal-card li { color: var(--on-surface-variant); }
   html:not(.light) .glass-nav,
   html:not(.light) .jump-nav { background-color: rgba(16, 18, 20, 0.9); }
   html:not(.light) .ambient-shadow { box-shadow: var(--shadow); }
+  html:not(.light) .hero-illustration {
+    background: linear-gradient(145deg, #202428, #101214);
+  }
+  html:not(.light) .hero-illustration-light { opacity: 0 !important; }
+  html:not(.light) .hero-illustration-dark { opacity: 0.96 !important; }
+  html:not(.light) .hero-illustration-overlay { opacity: 0.2 !important; }
+  html:not(.light) .spotify-cover {
+    background-image: linear-gradient(135deg, rgba(237, 163, 124, 0.34), rgba(32, 36, 40, 0.92), rgba(171, 148, 216, 0.28));
+  }
+  html:not(.light) .spotify-cover-panel {
+    background-color: rgba(28, 31, 34, 0.86) !important;
+    border-color: rgba(244, 238, 231, 0.18) !important;
+  }
+  html:not(.light) .spotify-cover-panel .text-outline { color: #cfc6be !important; }
+  html:not(.light) .spotify-cover-panel .text-on-surface { color: #fff7f0 !important; }
   html:not(.light) .audio-state { color: var(--primary-dim); }
 }
