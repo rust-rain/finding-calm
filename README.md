@@ -43,6 +43,16 @@ A few real launch blockers still remain before public release:
 - `docs/research-products.md` — real sound-machine shortlist and tradeoff notes
 - `docs/deployment-prep.md` — static-hosting and pre-launch checklist
 
+## QA / smoke test
+
+From the repo root:
+
+```bash
+python3 scripts/smoke_test.py
+```
+
+This checks required static assets, internal file references, and old affiliate/sponsored launch wording. See `docs/launch-checklist.md` for the final deployment runbook.
+
 ## Planned deployment direction
 
 Recommended V1 deployment: Cloudflare Pages connected to GitHub. Publish from the `main` branch unless Ray chooses a separate `production` branch. Build command: none. Output directory: repository root (`/`). The `_headers` file adds basic security headers and long-lived asset caching for Cloudflare Pages.

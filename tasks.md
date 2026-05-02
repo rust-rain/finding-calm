@@ -137,6 +137,8 @@ This file tracks the concrete remaining work before a public V1 launch.
 
 ## Task 8 — Performance and accessibility sweep
 
+**Status:** Partially complete. Static smoke test now checks required assets, internal references, and no-affiliate regressions; browser/Lighthouse testing still needs to run against the deployed or local page.
+
 **Goal:** Make the static site feel fast, calm, and usable.
 
 **Work:**
@@ -167,6 +169,8 @@ This file tracks the concrete remaining work before a public V1 launch.
 - The page reads like a useful guide, not a sales funnel.
 
 ## Task 10 — Launch checklist and rollback path
+
+**Status:** Partially complete. `docs/launch-checklist.md` now documents setup, QA, production smoke testing, and rollback; final provider-specific rollback can be confirmed after Cloudflare Pages is connected.
 
 **Goal:** Make launch boring and recoverable.
 
