@@ -50,9 +50,10 @@ From the repo root:
 
 ```bash
 python3 scripts/smoke_test.py
+python3 scripts/check_outbound_links.py
 ```
 
-This checks required static assets, internal file references, and old affiliate/sponsored launch wording. See `docs/launch-checklist.md` for the final deployment runbook.
+The smoke test checks required static assets, internal file references, and old affiliate/sponsored launch wording. The outbound-link check verifies external recommendation/CDN links still return successful responses. See `docs/launch-checklist.md` for the final deployment runbook.
 
 ## Planned deployment direction
 

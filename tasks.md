@@ -154,6 +154,8 @@ This file tracks the concrete remaining work before a public V1 launch.
 
 ## Task 9 — Outbound link and content verification
 
+**Status:** Partially complete. `scripts/check_outbound_links.py` now verifies current outbound links; final content accuracy should still be reviewed manually near launch.
+
 **Goal:** Avoid launching with stale, misleading, or broken recommendations.
 
 **Work:**
