@@ -49,6 +49,7 @@ Run locally from repo root:
 
 ```bash
 python3 scripts/smoke_test.py
+python3 scripts/check_outbound_links.py
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
@@ -59,6 +60,7 @@ Then check:
 - [ ] Audio play/pause for all three samples.
 - [ ] Only one audio sample plays at a time.
 - [ ] Recommendation links open in new tabs.
+- [ ] `python3 scripts/check_outbound_links.py` returns successful responses for all external links.
 - [ ] No visible affiliate/sponsored wording except the disclosure that V1 has none.
 - [ ] Browser console has no obvious runtime errors during normal use.
 
