@@ -10,6 +10,7 @@ Static website prototype for the selected "Finding Calm" baby white-noise landin
 - `assets/images/` — local images for the main page
 - `assets/audio/` — local audio files for the sampler
 - `legal/` — privacy, disclosure, and imprint pages
+- `404.html` and `robots.txt` — static hosting support files
 - `docs/` — research and project notes
 - `TASKS.md` — short implementation checklist for v1
 

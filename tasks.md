@@ -50,7 +50,7 @@ This file tracks the concrete remaining work before a public V1 launch.
 
 ## Task 3 — Configure static hosting
 
-**Status:** Partially complete. Static hosting settings are documented and Cloudflare Pages `_headers` is added; actual provider setup still needs the GitHub remote and Cloudflare project.
+**Status:** Partially complete. Static hosting settings are documented; Cloudflare Pages `_headers`, `robots.txt`, and `404.html` are added. Actual provider setup still needs the GitHub remote and Cloudflare project.
 
 **Goal:** Publish the static site with minimal moving parts.
 
@@ -137,7 +137,7 @@ This file tracks the concrete remaining work before a public V1 launch.
 
 ## Task 8 — Performance and accessibility sweep
 
-**Status:** Partially complete. Static smoke test now checks required assets, internal references, and no-affiliate regressions; browser/Lighthouse testing still needs to run against the deployed or local page.
+**Status:** Partially complete. Static smoke test now checks required assets, support files, internal references, and no-affiliate regressions; browser/Lighthouse testing still needs to run against the deployed or local page.
 
 **Goal:** Make the static site feel fast, calm, and usable.
 

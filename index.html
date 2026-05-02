@@ -103,9 +103,9 @@
   </head>
   <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
     <header class="fixed top-0 z-50 flex h-16 w-full items-center justify-between px-6 glass-nav shadow-none transition-all duration-300 ease-out">
-      <button class="flex items-center justify-center rounded-full p-2 text-[#855339] transition-opacity duration-300 ease-out hover:bg-surface-container hover:opacity-70" aria-label="Home">
+      <a href="index.html" class="flex items-center justify-center rounded-full p-2 text-[#855339] transition-opacity duration-300 ease-out hover:bg-surface-container hover:opacity-70" aria-label="Home">
         <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0">home</span>
-      </button>
+      </a>
       <div class="font-headline text-xl font-normal tracking-tight text-[#855339]">Finding Calm</div>
       <button class="theme-toggle flex h-10 w-10 items-center justify-center rounded-full p-2 text-[#855339] transition-all duration-300 ease-out hover:bg-surface-container hover:opacity-90" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-theme-toggle>
         <span class="material-symbols-outlined" data-theme-icon style="font-variation-settings: 'FILL' 1">dark_mode</span>
@@ -115,7 +115,7 @@
     <main>
       <section class="mt-4 flex flex-col items-center px-6 py-12 text-center">
         <div class="mb-6 max-w-3xl rounded-full border border-outline-variant bg-surface-container-lowest px-4 py-2 text-sm leading-relaxed text-on-surface-variant ambient-shadow">
-          Independent educational guide for parents. This is not medical advice, and V1 uses no affiliate links, paid placements, or sponsorships.
+          Independent educational guide for parents. This is not medical advice, and this site uses no affiliate links, paid placements, or sponsorships.
         </div>
         <div class="relative mb-8 aspect-square w-full max-w-sm overflow-hidden rounded-lg bg-surface-container-low ambient-shadow flex items-center justify-center">
           <img src="assets/images/image-01.jpg" alt="Parents with baby" class="absolute inset-0 h-full w-full rounded-lg object-cover opacity-90" />
@@ -207,9 +207,9 @@
         <p class="sr-only" aria-live="polite" data-audio-status>Audio sampler ready.</p>
         <div class="flex flex-col gap-4">
           <article class="audio-card group flex cursor-pointer items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow" data-audio-card data-title="White Noise" data-icon="play_arrow" tabindex="0" role="button" aria-label="Toggle White Noise sample">
-            <button class="audio-toggle flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container" data-audio-toggle aria-label="Play White Noise" aria-pressed="false" type="button">
+            <span class="audio-toggle flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container" data-audio-toggle aria-hidden="true">
               <span class="material-symbols-outlined text-2xl" data-audio-icon style="font-variation-settings: 'FILL' 1">play_arrow</span>
-            </button>
+            </span>
             <div class="audio-meta">
               <h3 class="font-body text-lg font-semibold text-on-surface">White Noise</h3>
               <p class="font-body text-sm text-on-surface-variant">Consistent fan-style masking noise for steady room coverage.</p>
@@ -219,9 +219,9 @@
           </article>
 
           <article class="audio-card group flex cursor-pointer items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow" data-audio-card data-title="Ocean Waves" data-icon="water" tabindex="0" role="button" aria-label="Toggle Ocean Waves sample">
-            <button class="audio-toggle flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container" data-audio-toggle aria-label="Play Ocean Waves" aria-pressed="false" type="button">
+            <span class="audio-toggle flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-secondary-container text-on-secondary-container" data-audio-toggle aria-hidden="true">
               <span class="material-symbols-outlined text-2xl" data-audio-icon style="font-variation-settings: 'FILL' 1">water</span>
-            </button>
+            </span>
             <div class="audio-meta">
               <h3 class="font-body text-lg font-semibold text-on-surface">Ocean Waves</h3>
               <p class="font-body text-sm text-on-surface-variant">Slow rolling surf with a softer low-end feel.</p>
@@ -231,9 +231,9 @@
           </article>
 
           <article class="audio-card group flex cursor-pointer items-center gap-4 rounded-DEFAULT bg-surface-container-lowest p-5 ambient-shadow" data-audio-card data-title="Gentle Rain" data-icon="rainy" tabindex="0" role="button" aria-label="Toggle Gentle Rain sample">
-            <button class="audio-toggle flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-tertiary-container text-on-tertiary-container" data-audio-toggle aria-label="Play Gentle Rain" aria-pressed="false" type="button">
+            <span class="audio-toggle flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-tertiary-container text-on-tertiary-container" data-audio-toggle aria-hidden="true">
               <span class="material-symbols-outlined text-2xl" data-audio-icon style="font-variation-settings: 'FILL' 1">rainy</span>
-            </button>
+            </span>
             <div class="audio-meta">
               <h3 class="font-body text-lg font-semibold text-on-surface">Gentle Rain</h3>
               <p class="font-body text-sm text-on-surface-variant">Custom rain sample provided for a softer, more natural gentle-rain feel.</p>
@@ -435,7 +435,7 @@
           </div>
           <div class="mt-6 rounded-lg bg-surface-container-lowest p-6 ambient-shadow">
             <div class="mb-5 rounded-DEFAULT border border-outline-variant bg-surface-container px-4 py-4 text-sm leading-relaxed text-on-surface-variant">
-              <strong class="text-on-surface">Disclosure:</strong> V1 has no affiliate links, paid placements, or sponsorships. Recommendation links are normal outbound links chosen to help parents compare practical options, not to earn commissions.
+              <strong class="text-on-surface">Disclosure:</strong> This site currently has no affiliate links, paid placements, or sponsorships. Recommendation links are normal outbound links chosen to help parents compare practical options, not to earn commissions.
             </div>
             <h2 class="font-headline text-2xl text-on-surface">Quick FAQ</h2>
             <div class="mt-5 space-y-5">
@@ -468,7 +468,7 @@
         <a href="legal/disclosure.html">Disclosure</a>
         <a href="legal/imprint.html">Imprint</a>
       </div>
-      <p class="max-w-2xl text-xs leading-relaxed text-on-surface-variant">No accounts, comments, forms, affiliate links, paid placements, or sponsorships are used in this V1. Analytics are deferred unless a privacy-friendly setup is explicitly added and reflected in the privacy page.</p>
+      <p class="max-w-2xl text-xs leading-relaxed text-on-surface-variant">No accounts, comments, forms, affiliate links, paid placements, or sponsorships are used. Analytics are deferred unless a privacy-friendly setup is explicitly added and reflected in the privacy page.</p>
       <p class="mt-4 font-body text-sm tracking-wide text-stone-600">© Finding Calm</p>
     </footer>
 

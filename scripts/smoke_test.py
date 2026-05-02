@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = [ROOT / "index.html", *sorted((ROOT / "legal").glob("*.html"))]
+HTML_FILES = [ROOT / "index.html", ROOT / "404.html", *sorted((ROOT / "legal").glob("*.html"))]
 BLOCKED_PATTERNS = {
     'sponsored rel': r'rel="[^"]*sponsored',
     'old affiliate possibility copy': r'may include affiliate|may be affiliate links|Some recommendation links may',
@@ -60,6 +60,7 @@ def check_required_assets() -> None:
         ROOT / "assets/audio/ocean-waves-loop.wav",
         ROOT / "assets/audio/gentle-rain-custom.mp3",
         ROOT / "_headers",
+        ROOT / "robots.txt",
     ]
     missing = [str(path.relative_to(ROOT)) for path in required if not path.exists()]
     if missing:
