@@ -112,8 +112,18 @@
       </button>
     </header>
 
-    <main>
-      <section class="mt-4 flex flex-col items-center px-6 py-12 text-center">
+    <nav class="jump-nav" aria-label="Page sections">
+      <a href="#top">Start</a>
+      <a href="#basics">Basics</a>
+      <a href="#use-cases">Use cases</a>
+      <a href="#sampler">Sounds</a>
+      <a href="#decision-guide">Choose</a>
+      <a href="#recommendations">Shortlist</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <main id="top">
+      <section class="mt-4 flex flex-col items-center px-6 py-12 text-center" aria-labelledby="hero-title">
         <div class="mb-6 max-w-3xl rounded-full border border-outline-variant bg-surface-container-lowest px-4 py-2 text-sm leading-relaxed text-on-surface-variant ambient-shadow">
           Independent educational guide for parents. This is not medical advice, and this site uses no affiliate links, paid placements, or sponsorships.
         </div>
@@ -121,7 +131,7 @@
           <img src="assets/images/image-01.jpg" alt="Parents with baby" class="absolute inset-0 h-full w-full rounded-lg object-cover opacity-90" />
           <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent opacity-60"></div>
         </div>
-        <h1 class="font-headline mb-4 text-4xl font-normal leading-tight tracking-tight text-on-surface md:text-5xl">Baby white noise,<br />explained simply.</h1>
+        <h1 id="hero-title" class="font-headline mb-4 text-4xl font-normal leading-tight tracking-tight text-on-surface md:text-5xl">Baby white noise,<br />explained simply.</h1>
         <p class="max-w-2xl font-body text-base leading-relaxed text-on-surface-variant md:text-lg">Use this page to understand what baby white noise does, try a few sample sounds safely, and decide whether a phone app or dedicated sound machine makes more sense for your family.</p>
         <a href="#sampler" class="group mt-6 flex items-center gap-3 rounded-full bg-primary px-8 py-4 font-label text-base font-medium text-on-primary inner-glow ambient-shadow transition-opacity duration-300 ease-out hover:opacity-90">
           <span class="material-symbols-outlined transition-transform duration-300 group-hover:scale-110" style="font-variation-settings: 'FILL' 1">play_circle</span>
@@ -129,19 +139,19 @@
         </a>
       </section>
 
-      <section class="flex flex-col items-center px-6 py-20 text-center">
+      <section id="basics" class="flex scroll-mt-32 flex-col items-center px-6 py-20 text-center" aria-labelledby="basics-title">
         <div class="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-secondary-container ambient-shadow">
           <span class="material-symbols-outlined text-3xl text-on-secondary-container" style="font-variation-settings: 'FILL' 0">graphic_eq</span>
         </div>
-        <h2 class="font-headline mb-4 text-3xl text-on-surface">What white noise may help with</h2>
+        <h2 id="basics-title" class="font-headline mb-4 text-3xl text-on-surface">What white noise may help with</h2>
         <p class="mb-8 max-w-xl font-body text-base leading-relaxed text-on-surface-variant">White noise does not make a baby sleep by force. The practical goal is simpler: it creates a steadier sound background that may soften sudden household noises and make the room feel more consistent during naps, bedtime, or night feeds.</p>
         <p class="max-w-xl rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-5 py-4 text-left font-body text-sm leading-relaxed text-on-surface-variant ambient-shadow"><strong class="text-on-surface">Important:</strong> This page is educational and not medical advice. Keep volume low, place the device well away from the crib, and check guidance from your pediatrician or local safe-sleep authority if you have hearing, prematurity, or sleep concerns.</p>
       </section>
 
-      <section class="px-6 py-8">
+      <section id="use-cases" class="scroll-mt-32 px-6 py-8" aria-labelledby="use-cases-title">
         <div class="mx-auto max-w-6xl rounded-lg bg-surface-container-low px-6 py-12 ambient-shadow">
           <div class="mx-auto max-w-2xl text-center">
-            <h2 class="font-headline mb-3 text-3xl text-on-surface">How parents actually use white noise at home</h2>
+            <h2 id="use-cases-title" class="font-headline mb-3 text-3xl text-on-surface">How parents actually use white noise at home</h2>
             <p class="font-body text-sm leading-relaxed text-on-surface-variant md:text-base">White noise is usually part of ordinary family moments, not a special ritual. These examples show where parents often use it: during settling, sleep, transitions, fussy moments, and close-contact naps.</p>
           </div>
 
@@ -199,9 +209,9 @@
         </div>
       </section>
 
-      <section id="sampler" class="mx-4 rounded-lg bg-surface-container-low px-6 py-12">
+      <section id="sampler" class="mx-4 scroll-mt-32 rounded-lg bg-surface-container-low px-6 py-12" aria-labelledby="sampler-title">
         <div class="mb-8 text-center">
-          <h2 class="font-headline mb-3 text-2xl text-on-surface">Try a few sample sounds</h2>
+          <h2 id="sampler-title" class="font-headline mb-3 text-2xl text-on-surface">Try a few sample sounds</h2>
           <p class="mx-auto max-w-lg font-body text-sm leading-relaxed text-on-surface-variant">These short local samples help you compare steady masking styles. Listen for a sound that feels even, soft, and non-jarring rather than dramatic or attention-grabbing. Only one preview plays at a time.</p>
         </div>
         <p class="sr-only" aria-live="polite" data-audio-status>Audio sampler ready.</p>
@@ -244,9 +254,9 @@
         </div>
       </section>
 
-      <section class="px-6 py-20">
+      <section id="decision-guide" class="scroll-mt-32 px-6 py-20" aria-labelledby="decision-title">
         <div class="mx-auto max-w-5xl">
-          <h2 class="font-headline mb-4 text-center text-3xl text-on-surface">Playlist, app, or machine?</h2>
+          <h2 id="decision-title" class="font-headline mb-4 text-center text-3xl text-on-surface">Playlist, app, or machine?</h2>
           <p class="mx-auto mb-10 max-w-2xl text-center font-body text-base leading-relaxed text-on-surface-variant">A Spotify playlist can be the fastest first test if you already use Spotify. An app is still the cleaner low-friction option when you want timers, offline control, or fewer surprises. A dedicated machine is usually better if white noise becomes part of your regular sleep routine.</p>
           <p class="mx-auto mb-10 max-w-xl rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-5 py-4 text-left font-body text-sm leading-relaxed text-on-surface-variant ambient-shadow"><strong class="text-on-surface">Safe-use reminder:</strong> Start with the lowest useful volume, keep the phone or machine well away from the crib, and use steady background masking rather than loud immersion. If your baby was premature, has hearing concerns, or sleep remains difficult, treat this as one tool only and ask a clinician for tailored guidance.</p>
           <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -274,13 +284,13 @@
         </div>
       </section>
 
-      <section class="bg-surface-bright px-6 py-12">
+      <section id="recommendations" class="scroll-mt-32 bg-surface-bright px-6 py-12" aria-labelledby="recommendations-title">
         <div class="mx-auto max-w-5xl">
           <div class="rounded-lg bg-surface-container-low p-6 ambient-shadow">
             <p class="font-label text-xs font-bold uppercase tracking-[0.18em] text-outline">Our practical shortlist</p>
             <div class="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div class="max-w-3xl">
-                <h2 class="font-headline text-2xl text-on-surface">A small set of recommendations that feels earned</h2>
+                <h2 id="recommendations-title" class="font-headline text-2xl text-on-surface">A small set of recommendations that feels earned</h2>
                 <p class="mt-3 font-body text-sm leading-relaxed text-on-surface-variant">We kept this shortlist deliberately small. The useful path is layered: <strong class="text-on-surface">try a Spotify playlist if it is already easy</strong>, use <strong class="text-on-surface">an app for more control</strong>, and move to <strong class="text-on-surface">a machine for a steadier routine</strong>.</p>
               </div>
               <p class="max-w-md rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-sm leading-relaxed text-on-surface-variant"><strong class="text-on-surface">What we weighted most:</strong> credibility, practical fit for tired parents, sound quality, ease of use, and whether the recommendation still makes sense when you are sleep-deprived.</p>
@@ -526,11 +536,11 @@
               </div>
             </div>
           </div>
-          <div class="mt-6 rounded-lg bg-surface-container-lowest p-6 ambient-shadow">
+          <div id="faq" class="mt-6 scroll-mt-32 rounded-lg bg-surface-container-lowest p-6 ambient-shadow" aria-labelledby="faq-title">
             <div class="mb-5 rounded-DEFAULT border border-outline-variant bg-surface-container px-4 py-4 text-sm leading-relaxed text-on-surface-variant">
               <strong class="text-on-surface">Disclosure:</strong> This site currently has no affiliate links, paid placements, or sponsorships. Recommendation links are normal outbound links chosen to help parents compare practical options, not to earn commissions.
             </div>
-            <h2 class="font-headline text-2xl text-on-surface">Quick FAQ</h2>
+            <h2 id="faq-title" class="font-headline text-2xl text-on-surface">Quick FAQ</h2>
             <div class="mt-5 space-y-5">
               <div>
                 <h3 class="font-body text-sm font-semibold text-on-surface">How loud should white noise be?</h3>

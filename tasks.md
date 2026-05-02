@@ -28,6 +28,8 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ## OPEN
 
+
+
 ### V1-007 — Mobile and browser launch QA
 
 **Owner:** Adam  
@@ -76,6 +78,8 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 ---
 
 ## IN PROGRESS
+
+
 
 ### V1-011 — Keep launch board current
 
@@ -188,6 +192,37 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 ---
 
 ## REVIEW NEEDED
+
+### V1-015 — Dark mode readability and component consistency
+
+**Owner:** Ray review  
+**What changed:** Added dark-mode CSS overrides for Tailwind text/background/border utility colors so headings, body copy, cards, warnings, recommendation areas, FAQ, nav, and footer stay readable without changing bright mode.
+
+**Acceptance criteria:**
+- Hero headline, body copy, cards, warnings, recommendation sections, FAQ, and footer are readable in dark mode.
+- Dark mode feels consistent across components instead of mixing very bright cards with nearly invisible headings.
+- Bright mode remains visually unchanged.
+- Screenshots from tired-parent mobile reading context no longer show low-contrast section headings.
+
+**Evidence:**
+- Screenshots from Ray showed low-contrast dark-mode headings/body text and inconsistent bright cards.
+- `python3 scripts/smoke_test.py` passes.
+- Local static server serves updated CSS.
+
+### V1-016 — Section navigation and shareable anchors
+
+**Owner:** Ray review  
+**What changed:** Added a sticky horizontal section navigation and stable anchors for Start, Basics, Use cases, Sounds, Choose, Shortlist, and FAQ.
+
+**Acceptance criteria:**
+- Visitors can jump to key sections from near the top of the page.
+- Key sections have stable URL anchors that can be shared.
+- Navigation works on mobile and desktop without making the page feel cluttered.
+- Existing primary CTA still works.
+
+**Evidence:**
+- Anchor URLs checked locally: `#basics`, `#use-cases`, `#sampler`, `#decision-guide`, `#recommendations`, `#faq`.
+- `python3 scripts/smoke_test.py` passes.
 
 ### V1-001 — No-affiliate V1 trust posture
 
