@@ -42,6 +42,7 @@ A few real launch blockers still remain before public release:
 
 - `docs/research-apps.md` — real app shortlist and tradeoff notes
 - `docs/research-products.md` — real sound-machine shortlist and tradeoff notes
+- `docs/research-spotify-playlists.md` — Spotify playlist shortlist and caveats
 - `docs/deployment-prep.md` — static-hosting and pre-launch checklist
 
 ## QA / smoke test
