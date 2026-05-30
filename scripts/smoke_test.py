@@ -60,6 +60,7 @@ def check_required_assets() -> None:
         ROOT / "assets/audio/ocean-waves-loop.wav",
         ROOT / "assets/audio/gentle-rain-custom.mp3",
         ROOT / "_headers",
+        ROOT / "netlify.toml",
         ROOT / "robots.txt",
     ]
     missing = [str(path.relative_to(ROOT)) for path in required if not path.exists()]

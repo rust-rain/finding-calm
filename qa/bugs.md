@@ -48,7 +48,7 @@ Use this file for confirmed or suspected defects found during QA.
 - **Notes:** Needs browser verification in a restricted storage context, but the code risk is clear.
 
 ## BUG-003 — Rapid audio switching can lead to overlapping playback
-- **Status:** open
+- **Status:** needs-retest
 - **Severity:** high
 - **Area:** audio sampler
 - **Environment:** likely reproducible in real browsers during rapid interaction
@@ -60,7 +60,7 @@ Use this file for confirmed or suspected defects found during QA.
 - **Actual result:** Earlier in-flight playback can win late and start anyway, causing overlap.
 - **Evidence:** `assets/js/main.js:228-251`, `assets/js/main.js:264-282`
 - **Owner:** Adam
-- **Notes:** Must be verified in-browser, but this is a real code-path defect risk.
+- **Notes:** Code was hardened in the V1-017 sprint; still requires real browser/mobile rapid-tap verification before marking fixed.
 
 ## BUG-004 — Extra top gap on legal and 404 pages
 - **Status:** open

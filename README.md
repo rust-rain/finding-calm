@@ -10,10 +10,10 @@ Static website prototype for the selected "Finding Calm" baby white-noise landin
 - `assets/images/` — local images for the main page
 - `assets/audio/` — local audio files for the sampler
 - `legal/` — privacy, disclosure, and imprint pages
-- `404.html` and `robots.txt` — static hosting support files
+- `404.html`, `robots.txt`, `_headers`, and `netlify.toml` — static hosting support files
 - `docs/` — research, deployment notes, and project docs
 - `qa/` — QA plans, findings, and manual-review notes
-- `TASKS.md` — short implementation checklist for v1
+- `tasks.md` — short implementation checklist for v1
 
 ## Run locally
 
@@ -59,4 +59,4 @@ The smoke test checks required static assets, internal file references, and old 
 
 ## Planned deployment direction
 
-Recommended V1 deployment: Cloudflare Pages connected to GitHub. Publish from the `main` branch unless Ray chooses a separate `production` branch. Build command: none. Output directory: repository root (`/`). The `_headers` file adds basic security headers and long-lived asset caching for Cloudflare Pages.
+Recommended V1 deployment is Netlify connected to GitHub, using the no-build static deploy defined in `netlify.toml`. Publish from the dedicated `production` branch. Build command: none. Publish directory: repository root (`.`). The `netlify.toml` file adds basic security headers and long-lived asset caching; `_headers` remains as a static-hosting fallback artifact.

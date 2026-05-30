@@ -5,26 +5,28 @@ Use this as the final human-readable launch runbook. The repo is a static site, 
 ## 1. Before connecting deployment
 
 - [ ] Confirm the GitHub repository URL.
-- [ ] Confirm the production branch, default recommendation: `main`.
+- [ ] Confirm the production branch: `production`.
 - [ ] Confirm the final production domain.
 - [ ] Complete imprint/operator details.
 - [ ] Complete privacy-controller details.
 - [ ] Decide whether analytics stay deferred for V1. Current recommendation: defer.
 
-## 2. Cloudflare Pages setup
+## 2. Netlify setup
 
 Recommended V1 settings:
 
+- Provider: Netlify
 - Framework preset: none / static site
 - Build command: none
-- Build output directory: `/`
-- Production branch: `main` unless Ray chooses `production`
-- Preview deployments: enabled for non-production branches / pull requests if available
+- Publish directory: repository root (`.`)
+- Production branch: `production`
+- Branch deploys / deploy previews: disabled for now, so public deploys come only from `production`
+- Config file: `netlify.toml`
 
 Acceptance check:
 
-- [ ] First Cloudflare Pages deployment succeeds.
-- [ ] Homepage loads on the generated Pages URL.
+- [ ] First Netlify deployment succeeds.
+- [ ] Homepage loads on the generated preview/production URL.
 - [ ] Legal pages load.
 - [ ] CSS, JavaScript, images, and audio files load.
 - [ ] HTTPS is active.
@@ -70,21 +72,21 @@ Then check:
 - [ ] `/legal/privacy.html`, `/legal/disclosure.html`, and `/legal/imprint.html` return HTTP 200.
 - [ ] `assets/css/styles.css` and `assets/js/main.js` return HTTP 200.
 - [ ] Audio files return HTTP 200 and play after a user click/tap.
-- [ ] Cloudflare Pages deployment points to the expected commit SHA.
+- [ ] Netlify deployment points to the expected commit SHA.
 
 ## 7. Rollback
 
 If production looks broken:
 
-1. Open Cloudflare Pages project deployments.
+1. Open the Netlify project deployments.
 2. Select the last known-good deployment.
-3. Use Cloudflare Pages rollback/promote controls to restore it.
+3. Use Netlify rollback/publish controls to restore it.
 4. If needed, revert the bad Git commit locally and push a fix to the production branch.
 5. Re-run the production smoke test.
 
 ## Current blockers
 
 - Git remote is not configured locally yet.
-- Cloudflare Pages project is not connected yet.
+- Netlify project is not connected yet.
 - Final production domain is unknown.
 - Imprint/controller/legal details are still missing.
