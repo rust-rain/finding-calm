@@ -11,7 +11,8 @@ Static website prototype for the selected "Finding Calm" baby white-noise landin
 - `assets/audio/` — local audio files for the sampler
 - `legal/` — privacy, disclosure, and imprint pages
 - `404.html` and `robots.txt` — static hosting support files
-- `docs/` — research and project notes
+- `docs/` — research, deployment notes, and project docs
+- `qa/` — QA plans, findings, and manual-review notes
 - `TASKS.md` — short implementation checklist for v1
 
 ## Run locally

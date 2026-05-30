@@ -33,7 +33,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 ### V1-007 — Mobile and browser launch QA
 
 **Owner:** Adam  
-**Next action:** Run manual QA on desktop and mobile viewport; test at least two browsers if available.
+**Next action:** Run real browser QA on desktop and mobile viewport after addressing the current repo-based findings; test at least two browsers if available.
 
 **Acceptance criteria:**
 - Homepage is usable on mobile without horizontal scrolling.
@@ -42,7 +42,11 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 - Recommendation sections remain readable and tappable on small screens.
 - No obvious console errors appear during normal use.
 
-**Evidence:** Pending browser QA.
+**Evidence so far:**
+- Repo-based overnight QA pass saved in `qa/manual-test-runs/2026-05-06-overnight-pass.md`.
+- Confirmed issues captured in `qa/bugs.md`, including audio race risk, storage-guard risk, and extra top gap on legal/404 pages.
+- Improvements captured in `qa/improvements.md`, including tap-target sizing and mobile horizontal-scroll affordances.
+- Still pending: true browser/device verification.
 
 ### V1-008 — Lighthouse / accessibility QA
 
@@ -259,7 +263,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 ### V1-013 — Static hosting support files and QA tooling
 
 **Owner:** Ray review  
-**What changed:** Added Cloudflare Pages `_headers`, `404.html`, `robots.txt`, smoke test, and outbound link checker.
+**What changed:** Added `_headers`, `404.html`, `robots.txt`, smoke test, and outbound link checker for static hosting.
 
 **Acceptance criteria:**
 - Static hosting support files are appropriate for V1.
