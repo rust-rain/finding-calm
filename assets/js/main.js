@@ -1,8 +1,25 @@
 const themeToggle = document.querySelector('[data-theme-toggle]');
 const themeIcon = document.querySelector('[data-theme-icon]');
 const root = document.documentElement;
-const savedTheme = window.localStorage.getItem('finding-calm-theme');
 const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function getStoredTheme() {
+  try {
+    return window.localStorage.getItem('finding-calm-theme');
+  } catch (error) {
+    return null;
+  }
+}
+
+function setStoredTheme(theme) {
+  try {
+    window.localStorage.setItem('finding-calm-theme', theme);
+  } catch (error) {
+    // Ignore storage-restricted contexts.
+  }
+}
+
+const savedTheme = getStoredTheme();
 
 function getPreferredTheme() {
   if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme;
@@ -29,7 +46,7 @@ function applyTheme(theme, persist = true) {
   }
 
   if (persist) {
-    window.localStorage.setItem('finding-calm-theme', theme);
+    setStoredTheme(theme);
   }
 }
 
@@ -44,7 +61,7 @@ if (themeToggle) {
 
 if (typeof systemPrefersDark.addEventListener === 'function') {
   systemPrefersDark.addEventListener('change', (event) => {
-    if (window.localStorage.getItem('finding-calm-theme')) return;
+    if (getStoredTheme()) return;
     applyTheme(event.matches ? 'dark' : 'light', false);
   });
 }
@@ -61,6 +78,7 @@ let masterGain = null;
 let activePlayback = null;
 let activeCard = null;
 let activeFallbackAudio = null;
+let audioRequestToken = 0;
 
 const analyticsConfig = window.FINDING_CALM_ANALYTICS || {
   provider: 'none',
@@ -262,6 +280,8 @@ async function startFallbackLoop(card) {
 }
 
 async function toggleCard(card) {
+  const requestToken = ++audioRequestToken;
+
   if (activeCard === card) {
     stopCurrentAudio();
     if (audioStatus) audioStatus.textContent = `${card.dataset.title} stopped.`;
@@ -273,9 +293,17 @@ async function toggleCard(card) {
 
   try {
     const startedWithWebAudio = await startSeamlessLoop(card);
+    if (requestToken !== audioRequestToken) {
+      stopCurrentAudio();
+      return;
+    }
 
     if (!startedWithWebAudio) {
       await startFallbackLoop(card);
+      if (requestToken !== audioRequestToken) {
+        stopCurrentAudio();
+        return;
+      }
     }
 
     activeCard = card;
@@ -291,8 +319,10 @@ async function toggleCard(card) {
         : `${card.dataset.title} is now playing in a standard loop.`;
     }
   } catch (error) {
-    stopCurrentAudio();
-    if (audioStatus) audioStatus.textContent = `Couldn't play ${card.dataset.title}.`;
+    if (requestToken === audioRequestToken) {
+      stopCurrentAudio();
+      if (audioStatus) audioStatus.textContent = `Couldn't play ${card.dataset.title}.`;
+    }
     console.error('Audio playback failed', error);
   }
 }
