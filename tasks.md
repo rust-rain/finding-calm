@@ -20,7 +20,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 - The site should first earn trust, prove usefulness, and collect basic visitor-behavior signals later if useful.
 - Deployment should use an existing static hosting service connected to GitHub.
 - Publishing should update automatically when we push to the selected production branch.
-- Recommended default host for V1: Cloudflare Pages.
+- Recommended default host for V1: Netlify.
 - Recommended production branch unless Ray decides otherwise: `main`.
 - Analytics are deferred for V1 unless Ray explicitly changes this before launch.
 
@@ -112,24 +112,24 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 **Acceptance criteria:**
 - GitHub remote is configured locally.
 - Production branch is documented and exists.
-- A push to the production branch can trigger deployment after Cloudflare Pages is connected.
+- A push to the production branch can trigger deployment after Netlify is connected.
 - Non-production changes can be previewed safely if supported.
 
 **Evidence so far:**
 - Current branch is `main`.
 - Local repo currently has no configured remote.
 
-### V1-003 — Create and connect Cloudflare Pages project
+### V1-003 — Create and connect Netlify site
 
 **Owner:** Ray + Adam  
-**Blocker:** Requires GitHub remote and Cloudflare project access/setup.
+**Blocker:** Requires GitHub remote and Netlify site access/setup.
 
-**Next action:** Connect Cloudflare Pages to the GitHub repo.
+**Next action:** Connect Netlify to the GitHub repo.
 
 **Recommended settings:**
-- Framework preset: none / static site
-- Build command: none
-- Build output directory: `/`
+- Site type: static site
+- Build command: `python3 scripts/build_netlify_dist.py`
+- Publish directory: `dist`
 - Production branch: `main` unless Ray chooses `production`
 - Preview deployments: enabled if available
 
@@ -180,15 +180,15 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 **Owner:** Adam  
 **Blocker:** Requires deployed production or preview URL.
 
-**Next action:** After Cloudflare Pages deploys, run final production smoke checks and confirm rollback path.
+**Next action:** After Netlify deploys, run final production smoke checks and confirm rollback path.
 
 **Acceptance criteria:**
 - Homepage returns HTTP 200.
 - Legal pages return HTTP 200.
 - CSS/JS/audio assets return HTTP 200.
 - Audio plays after a user click/tap.
-- Cloudflare deployment points to the expected commit SHA.
-- Rollback path is confirmed in Cloudflare Pages.
+- Netlify deployment points to the expected commit SHA.
+- Rollback path is confirmed in Netlify.
 
 **Evidence so far:**
 - `docs/launch-checklist.md` includes production smoke test and rollback instructions.

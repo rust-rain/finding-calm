@@ -21,7 +21,7 @@ This project is now close to a credible public V1, but it still has a few real l
 - Re-verify outbound links one final time before publishing.
 
 ## Recommended analytics approach for V1
-Recommended default: **defer analytics for V1** unless Ray explicitly wants usage data from day one. If enabled, use Plausible, Cloudflare Web Analytics, or self-hosted Umami.
+Recommended default: **defer analytics for V1** unless Ray explicitly wants usage data from day one. If enabled, use Plausible, Netlify Analytics, or self-hosted Umami.
 
 Why:
 - lightweight and privacy-conscious
@@ -42,23 +42,24 @@ Suggested first metrics to care about:
 Current V1 choice: analytics are deferred unless Ray decides otherwise before launch. If analytics are added later, update the privacy page in the same change.
 
 ## Recommended host
-### Cloudflare Pages
+### Netlify
 Best fit for V1.
 
 Why:
 - static hosting is first-class
-- easy Git-based deploys
-- global CDN and HTTPS by default
-- custom domain setup is straightforward
+- very simple Git-based deploys
+- automatic HTTPS and global CDN
+- deploy previews are easy to use
+- easy to publish only the public site files, not the whole repo
 - no backend complexity to manage
 
 ## Clean launch path
 1. Push the repo to GitHub and confirm the remote is connected.
-2. Create a Cloudflare Pages project connected to the repo.
+2. Create a Netlify site connected to the repo.
 3. Use the selected production branch, defaulting to `main` unless Ray chooses `production`.
 4. Deploy with:
-   - build command: none
-   - output directory: `/`
+   - build command: `python3 scripts/build_netlify_dist.py`
+   - publish directory: `dist`
 5. Attach the real custom domain.
 6. Ensure HTTPS is active.
 7. Replace all placeholder canonical/OG URLs with the final domain.
@@ -86,3 +87,4 @@ Why:
 - move away from CDN Tailwind to a compiled local stylesheet for production stability
 - add lightweight structured data later if the site expands into multiple articles or comparison content
 - add a tiny smoke test that checks asset and link references
+- consider Netlify Forms or Edge Functions only if the site later needs them

@@ -26,3 +26,6 @@ Thumbs.db
 
 # UV
 .uv/
+
+# Netlify build output
+dist/
