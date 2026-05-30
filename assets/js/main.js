@@ -78,6 +78,7 @@ let masterGain = null;
 let activePlayback = null;
 let activeCard = null;
 let activeFallbackAudio = null;
+let pendingCard = null;
 let audioRequestToken = 0;
 
 const analyticsConfig = window.FINDING_CALM_ANALYTICS || {
@@ -111,14 +112,29 @@ function trackEvent(name, payload = {}) {
   }
 }
 
-function setCardState(card, isActive, isPlaying) {
+function setCardState(card, isActive, isPlaying, options = {}) {
   const icon = card.querySelector('[data-audio-icon]');
   const state = card.querySelector('[data-audio-state]');
+  const isStarting = Boolean(options.isStarting);
 
   card.classList.toggle('is-active', isActive);
+  card.classList.toggle('is-loading', isStarting);
   card.setAttribute('aria-pressed', String(isPlaying));
-  if (icon) icon.textContent = isPlaying ? 'pause' : card.dataset.icon || 'play_arrow';
-  if (state) state.textContent = isPlaying ? 'Playing with seamless loop' : isActive ? 'Ready to replay' : 'Tap anywhere to preview';
+  card.setAttribute('aria-busy', String(isStarting));
+
+  if (icon) {
+    icon.textContent = isStarting ? 'hourglass_top' : isPlaying ? 'pause' : card.dataset.icon || 'play_arrow';
+  }
+
+  if (state) {
+    state.textContent = isStarting
+      ? 'Starting…'
+      : isPlaying
+        ? 'Playing with seamless loop'
+        : isActive
+          ? 'Ready to replay'
+          : 'Tap anywhere to preview';
+  }
 }
 
 function getCardAudio(card) {
@@ -145,14 +161,22 @@ function ensureAudioContext() {
 
 async function loadAudioBuffer(src) {
   if (!audioBufferCache.has(src)) {
-    audioBufferCache.set(src, (async () => {
+    const bufferPromise = (async () => {
       const response = await fetch(src);
       if (!response.ok) throw new Error(`Request failed with ${response.status}`);
       const arrayBuffer = await response.arrayBuffer();
       const context = ensureAudioContext();
       if (!context) throw new Error('Web Audio is not available in this browser.');
       return context.decodeAudioData(arrayBuffer.slice(0));
-    })());
+    })().catch((error) => {
+      if (audioBufferCache.get(src) === bufferPromise) {
+        audioBufferCache.delete(src);
+      }
+
+      throw error;
+    });
+
+    audioBufferCache.set(src, bufferPromise);
   }
 
   return audioBufferCache.get(src);
@@ -196,10 +220,10 @@ function stopCurrentAudio() {
     activeFallbackAudio = null;
   }
 
-  if (activeCard) {
-    setCardState(activeCard, false, false);
-    activeCard = null;
-  }
+  const cardsToReset = new Set([activeCard, pendingCard].filter(Boolean));
+  cardsToReset.forEach((card) => setCardState(card, false, false));
+  activeCard = null;
+  pendingCard = null;
 }
 
 function scheduleLoopSource(playback, startTime) {
@@ -243,16 +267,23 @@ function planNextLoop(playback) {
   playback.timerId = window.setTimeout(() => planNextLoop(playback), waitMs);
 }
 
-async function startSeamlessLoop(card) {
+function isCurrentAudioRequest(requestToken) {
+  return requestToken === audioRequestToken;
+}
+
+async function startSeamlessLoop(card, requestToken) {
   const context = ensureAudioContext();
-  if (!context) return false;
+  if (!context) return { started: false, stale: false };
 
   await context.resume();
+  if (!isCurrentAudioRequest(requestToken)) return { started: false, stale: true };
 
   const src = getAudioSource(card);
   if (!src) throw new Error('Missing audio source.');
 
   const buffer = await loadAudioBuffer(src);
+  if (!isCurrentAudioRequest(requestToken)) return { started: false, stale: true };
+
   const overlapSeconds = Math.min(LOOP_CROSSFADE_SECONDS, Math.max(buffer.duration / 8, LOOP_EDGE_FADE_SECONDS * 2));
   const playback = {
     context,
@@ -266,60 +297,79 @@ async function startSeamlessLoop(card) {
 
   activePlayback = playback;
   planNextLoop(playback);
-  return true;
+  return { started: true, stale: false };
 }
 
-async function startFallbackLoop(card) {
+async function startFallbackLoop(card, requestToken) {
   const audio = getCardAudio(card);
   if (!audio) throw new Error('Missing audio element.');
+  if (!isCurrentAudioRequest(requestToken)) return { stale: true };
 
   audio.currentTime = 0;
   audio.loop = true;
   await audio.play();
+
+  if (!isCurrentAudioRequest(requestToken)) {
+    audio.pause();
+    audio.currentTime = 0;
+    return { stale: true };
+  }
+
   activeFallbackAudio = audio;
+  return { stale: false };
 }
 
 async function toggleCard(card) {
   const requestToken = ++audioRequestToken;
+  const isStoppingActiveCard = activeCard === card;
+  const isCancellingPendingCard = pendingCard === card;
 
-  if (activeCard === card) {
+  if (isStoppingActiveCard || isCancellingPendingCard) {
     stopCurrentAudio();
-    if (audioStatus) audioStatus.textContent = `${card.dataset.title} stopped.`;
-    trackEvent('audio_stop', { sample: card.dataset.title || 'unknown' });
+    if (audioStatus) {
+      audioStatus.textContent = isCancellingPendingCard
+        ? `${card.dataset.title} preview cancelled.`
+        : `${card.dataset.title} stopped.`;
+    }
+
+    if (isStoppingActiveCard) {
+      trackEvent('audio_stop', { sample: card.dataset.title || 'unknown' });
+    }
+
     return;
   }
 
   stopCurrentAudio();
+  pendingCard = card;
+  setCardState(card, true, false, { isStarting: true });
+  if (audioStatus) audioStatus.textContent = `Starting ${card.dataset.title}…`;
 
   try {
-    const startedWithWebAudio = await startSeamlessLoop(card);
-    if (requestToken !== audioRequestToken) {
-      stopCurrentAudio();
-      return;
+    const seamlessResult = await startSeamlessLoop(card, requestToken);
+    if (seamlessResult.stale) return;
+
+    if (!seamlessResult.started) {
+      const fallbackResult = await startFallbackLoop(card, requestToken);
+      if (fallbackResult.stale) return;
     }
 
-    if (!startedWithWebAudio) {
-      await startFallbackLoop(card);
-      if (requestToken !== audioRequestToken) {
-        stopCurrentAudio();
-        return;
-      }
-    }
+    if (!isCurrentAudioRequest(requestToken)) return;
 
     activeCard = card;
+    pendingCard = null;
     setCardState(card, true, true);
     trackEvent('audio_play', {
       sample: card.dataset.title || 'unknown',
-      playbackMode: startedWithWebAudio ? 'seamless_loop' : 'standard_loop',
+      playbackMode: seamlessResult.started ? 'seamless_loop' : 'standard_loop',
     });
 
     if (audioStatus) {
-      audioStatus.textContent = startedWithWebAudio
+      audioStatus.textContent = seamlessResult.started
         ? `${card.dataset.title} is now playing with a seamless crossfaded loop.`
         : `${card.dataset.title} is now playing in a standard loop.`;
     }
   } catch (error) {
-    if (requestToken === audioRequestToken) {
+    if (isCurrentAudioRequest(requestToken)) {
       stopCurrentAudio();
       if (audioStatus) audioStatus.textContent = `Couldn't play ${card.dataset.title}.`;
     }

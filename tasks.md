@@ -20,8 +20,8 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 - The site should first earn trust, prove usefulness, and collect basic visitor-behavior signals later if useful.
 - Deployment should use an existing static hosting service connected to GitHub.
 - Publishing should update automatically when we push to the selected production branch.
-- Recommended default host for V1: Cloudflare Pages.
-- Recommended production branch unless Ray decides otherwise: `main`.
+- Selected V1 host: Netlify, using a no-build static deploy from `netlify.toml`.
+- Selected production branch: `production`.
 - Analytics are deferred for V1 unless Ray explicitly changes this before launch.
 
 ---
@@ -32,7 +32,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-007 — Mobile and browser launch QA
 
-**Owner:** Adam  
+**Owner:** Adam
 **Next action:** Run real browser QA on desktop and mobile viewport after addressing the current repo-based findings; test at least two browsers if available.
 
 **Acceptance criteria:**
@@ -50,7 +50,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-008 — Lighthouse / accessibility QA
 
-**Owner:** Adam  
+**Owner:** Adam
 **Next action:** Run Lighthouse or equivalent browser audit once a browser/deployed URL is available.
 
 **Acceptance criteria:**
@@ -66,7 +66,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-009 — Final recommendation content accuracy review
 
-**Owner:** Adam + Ray  
+**Owner:** Adam + Ray
 **Next action:** Do a final near-launch manual read of recommendation claims and product/app availability.
 
 **Acceptance criteria:**
@@ -87,7 +87,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-011 — Keep launch board current
 
-**Owner:** Adam  
+**Owner:** Adam
 **Next action:** Update this file whenever work status changes, especially after commits or blockers are resolved.
 
 **Acceptance criteria:**
@@ -104,34 +104,34 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-002 — Connect GitHub repo and production branch
 
-**Owner:** Ray + Adam  
+**Owner:** Ray + Adam
 **Blocker:** No Git remote is configured locally yet.
 
 **Next action:** Ray provides or creates the GitHub repo/remote; then Adam can add remote, push, and verify branch setup.
 
 **Acceptance criteria:**
 - GitHub remote is configured locally.
-- Production branch is documented and exists.
-- A push to the production branch can trigger deployment after Cloudflare Pages is connected.
-- Non-production changes can be previewed safely if supported.
+- `production` branch is documented and exists.
+- A push to the production branch can trigger deployment after Netlify is connected.
+- Non-production changes do not automatically publish unless Ray explicitly enables previews later.
 
 **Evidence so far:**
-- Current branch is `main`.
+- Dedicated production branch should be `production`.
 - Local repo currently has no configured remote.
 
-### V1-003 — Create and connect Cloudflare Pages project
+### V1-003 — Create and connect Netlify project
 
-**Owner:** Ray + Adam  
-**Blocker:** Requires GitHub remote and Cloudflare project access/setup.
+**Owner:** Ray + Adam
+**Blocker:** Requires GitHub remote and Netlify project access/setup.
 
-**Next action:** Connect Cloudflare Pages to the GitHub repo.
+**Next action:** Connect Netlify to the GitHub repo.
 
 **Recommended settings:**
 - Framework preset: none / static site
 - Build command: none
-- Build output directory: `/`
-- Production branch: `main` unless Ray chooses `production`
-- Preview deployments: enabled if available
+- Publish directory: repository root (`.`)
+- Production branch: `production`
+- Branch deploys / deploy previews: disabled for now, so public deploys come only from `production`
 
 **Acceptance criteria:**
 - Public preview URL loads over HTTPS.
@@ -139,12 +139,12 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 - Deployment does not depend on this laptop being online.
 
 **Evidence so far:**
-- `_headers`, `robots.txt`, and `404.html` are in place.
+- `_headers`, `netlify.toml`, `robots.txt`, and `404.html` are in place.
 - Local static server smoke tests passed.
 
 ### V1-004 — Final domain and metadata pass
 
-**Owner:** Ray + Adam  
+**Owner:** Ray + Adam
 **Blocker:** Final production domain is unknown.
 
 **Next action:** Ray chooses the production domain; Adam replaces placeholder metadata.
@@ -160,7 +160,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-005 — Complete legal pages with real details
 
-**Owner:** Ray  
+**Owner:** Ray
 **Blocker:** Requires real operator/controller/contact/hosting details.
 
 **Next action:** Ray provides the legal/operator details or chooses how to handle legal review.
@@ -177,18 +177,18 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-012 — Production smoke test and rollback confirmation
 
-**Owner:** Adam  
+**Owner:** Adam
 **Blocker:** Requires deployed production or preview URL.
 
-**Next action:** After Cloudflare Pages deploys, run final production smoke checks and confirm rollback path.
+**Next action:** After Netlify deploys, run final production smoke checks and confirm rollback path.
 
 **Acceptance criteria:**
 - Homepage returns HTTP 200.
 - Legal pages return HTTP 200.
 - CSS/JS/audio assets return HTTP 200.
 - Audio plays after a user click/tap.
-- Cloudflare deployment points to the expected commit SHA.
-- Rollback path is confirmed in Cloudflare Pages.
+- Netlify deployment points to the expected commit SHA.
+- Rollback path is confirmed in Netlify.
 
 **Evidence so far:**
 - `docs/launch-checklist.md` includes production smoke test and rollback instructions.
@@ -197,9 +197,42 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ## REVIEW NEEDED
 
+
+### V1-017 — Audio sampler launch hardening
+
+**Owner:** Ray / Adam review
+**What changed:** Hardened the homepage audio sampler against stale async starts, added a simple accessible starting state, and made failed audio-buffer loads retryable in the same page session.
+
+**Acceptance criteria:**
+- Rapidly tapping different audio cards keeps only the latest selected sample active.
+- Stale async Web Audio/fallback starts cannot overwrite or stop a newer active sample.
+- Failed audio-buffer loads are evicted from the cache so a retry can succeed later in the same page session.
+- `python3 scripts/smoke_test.py` passes.
+- `python3 scripts/check_outbound_links.py` is run if the network allows it; environment-related failures are documented if it cannot complete.
+
+**Evidence:**
+- `assets/js/main.js` now checks request freshness before activating playback.
+- `assets/js/main.js` evicts rejected audio-buffer promises from the cache.
+- `python3 scripts/smoke_test.py` passes.
+
+### V1-018 — Netlify static deploy preparation
+
+**Owner:** Ray / Adam review
+**What changed:** Added a minimal `netlify.toml` for a no-build static deploy and updated deployment docs/checklists so Netlify is the primary V1 deployment path without backend work.
+
+**Acceptance criteria:**
+- Netlify can publish the repository root with no build command.
+- Security/cache headers match the existing static-hosting intent.
+- Deployment docs identify the remaining real blockers: Git remote/Netlify connection, final domain, and legal details.
+
+**Evidence:**
+- `netlify.toml` is present.
+- `docs/deployment-prep.md` and `docs/launch-checklist.md` document Netlify settings.
+- The local checkout has only the `work` branch and no configured remote, so `chore/netlify-deployment` could not be inspected here.
+
 ### V1-015 — Dark mode readability and component consistency
 
-**Owner:** Ray review  
+**Owner:** Ray review
 **What changed:** Added dark-mode CSS overrides for Tailwind text/background/border utility colors so headings, body copy, cards, warnings, recommendation areas, FAQ, nav, and footer stay readable without changing bright mode.
 
 **Acceptance criteria:**
@@ -215,7 +248,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-016 — Section navigation and shareable anchors
 
-**Owner:** Ray review  
+**Owner:** Ray review
 **What changed:** Added a sticky horizontal section navigation and stable anchors for Start, Basics, Use cases, Sounds, Choose, Shortlist, and FAQ.
 
 **Acceptance criteria:**
@@ -230,7 +263,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-001 — No-affiliate V1 trust posture
 
-**Owner:** Ray review  
+**Owner:** Ray review
 **What changed:** Removed sponsored/affiliate behavior and changed public copy to state that the site currently has no affiliate links, paid placements, sponsorships, or commission links.
 
 **Acceptance criteria:**
@@ -246,7 +279,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-010 — Launch checklist and rollback runbook
 
-**Owner:** Ray review  
+**Owner:** Ray review
 **What changed:** Added `docs/launch-checklist.md` with deployment setup, QA, production smoke test, and rollback path.
 
 **Acceptance criteria:**
@@ -262,7 +295,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-013 — Static hosting support files and QA tooling
 
-**Owner:** Ray review  
+**Owner:** Ray review
 **What changed:** Added `_headers`, `404.html`, `robots.txt`, smoke test, and outbound link checker for static hosting.
 
 **Acceptance criteria:**
@@ -277,7 +310,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-014 — Scenario image performance optimization
 
-**Owner:** Ray review  
+**Owner:** Ray review
 **What changed:** Converted five large scenario images from PNG to optimized progressive JPEG and added lazy/async loading to below-the-fold images.
 
 **Acceptance criteria:**
@@ -295,7 +328,7 @@ Keep cards small. Each task should have a stable ID, owner, next action, accepta
 
 ### V1-006 — Analytics decision for V1
 
-**Owner:** Ray  
+**Owner:** Ray
 **Decision:** Deferred for V1 unless Ray explicitly changes this before launch.
 
 **Acceptance criteria:**

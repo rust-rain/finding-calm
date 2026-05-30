@@ -22,7 +22,7 @@ Use this file for non-defect improvements, polish ideas, UX refinements, and nic
 - **Why it helps:** Makes the async behavior clearer and reduces the chance of rapid interaction causing confusing playback results.
 - **Evidence:** `assets/js/main.js:228-282`
 - **Owner:** Adam
-- **Status:** open
+- **Status:** needs-retest
 
 ## IMP-003 — Evict failed audio-cache entries after fetch/decode failure
 - **Priority:** medium
@@ -32,7 +32,7 @@ Use this file for non-defect improvements, polish ideas, UX refinements, and nic
 - **Why it helps:** Prevents transient network/decode failures from becoming sticky for the whole session.
 - **Evidence:** `assets/js/main.js:128-140`
 - **Owner:** Adam
-- **Status:** open
+- **Status:** needs-retest
 
 ## IMP-004 — Standardize outbound CTA wording
 - **Priority:** medium

@@ -1,6 +1,6 @@
 # Deployment prep notes
 
-Last updated: 2026-05-01
+Last updated: 2026-05-30
 
 This project is now close to a credible public V1, but it still has a few real launch blockers that depend on final domain and legal details.
 
@@ -42,30 +42,35 @@ Suggested first metrics to care about:
 Current V1 choice: analytics are deferred unless Ray decides otherwise before launch. If analytics are added later, update the privacy page in the same change.
 
 ## Recommended host
-### Cloudflare Pages
-Best fit for V1.
+### Netlify
+Netlify is now the selected V1 host. The repository includes `netlify.toml` for a no-build static deploy with basic security headers and long-lived asset caching. `_headers` remains in the repo as a harmless fallback artifact for other static hosts, but Netlify should be treated as the primary deployment path.
 
-Why:
+Why Netlify fits:
 - static hosting is first-class
-- easy Git-based deploys
+- easy Git-based deploys from GitHub
 - global CDN and HTTPS by default
 - custom domain setup is straightforward
 - no backend complexity to manage
 
+Netlify V1 settings:
+- build command: none
+- publish directory: `.`
+- config file: `netlify.toml`
+- production branch: `production`
+- branch deploys / deploy previews: disabled for now, so public deploys come only from `production`
+
 ## Clean launch path
 1. Push the repo to GitHub and confirm the remote is connected.
-2. Create a Cloudflare Pages project connected to the repo.
-3. Use the selected production branch, defaulting to `main` unless Ray chooses `production`.
-4. Deploy with:
-   - build command: none
-   - output directory: `/`
-5. Attach the real custom domain.
-6. Ensure HTTPS is active.
-7. Replace all placeholder canonical/OG URLs with the final domain.
-8. Fill legal pages with final real-world details.
+2. Create a Netlify project connected to the GitHub repo.
+3. Set the Netlify production branch to `production` and disable branch deploys / deploy previews for now.
+4. Deploy with no build command and the repository root (`.`) as the publish directory.
+5. Use the generated `*.netlify.app` URL for immediate review.
+6. Attach the real custom domain later if Ray wants one.
+7. Replace all placeholder canonical/OG URLs with the final domain before public launch.
+8. Fill legal pages with final real-world details before public launch.
 9. Keep analytics disabled for V1 unless Ray explicitly enables a privacy-friendly provider.
 10. Re-test on mobile and desktop.
-11. Publish.
+11. Publish/share.
 
 ## Final pre-launch checklist
 - [ ] real domain chosen and connected
