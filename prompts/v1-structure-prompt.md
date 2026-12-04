@@ -4,10 +4,10 @@ Please improve the current pro-white-noise website structure and trust flow base
 
 ## Context
 
-- Repo: `/home/adam-stark/Desktop/code/pro-white-noise`
-- Local preview: `http://192.168.2.215:4173`
-- Persona file: `/home/adam-stark/Desktop/code/pro-white-noise/persona.md`
-- Persona review report: `/home/adam-stark/Desktop/code/pro-white-noise/docs/pro-white-noise-persona-review.md`
+- Repo: `~/code/pro-white-noise`
+- Local preview: `http://localhost:4173`
+- Persona file: `~/code/pro-white-noise/persona.md`
+- Persona review report: `~/code/pro-white-noise/docs/pro-white-noise-persona-review.md`
 
 ## Goal
 

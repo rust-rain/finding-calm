@@ -4,7 +4,7 @@ Please read the uploaded research reports fully and use them as the primary sour
 
 ## Repo context
 
-- Repo: `/home/adam-stark/Desktop/code/pro-white-noise`
+- Repo: `~/code/pro-white-noise`
 - Current site structure has already been revised to improve trust, clarity, and the app-vs-machine decision flow
 - The next step is to replace the current temporary recommendation holding layer with real, credible recommendation content based on the research
 

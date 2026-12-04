@@ -4,10 +4,10 @@ Please perform the next major step for the `pro-white-noise` project: a launch-r
 
 ## Context
 
-- Repo: `/home/adam-stark/Desktop/code/pro-white-noise`
-- Local preview: `http://192.168.2.215:4173`
-- Persona file: `/home/adam-stark/Desktop/code/pro-white-noise/persona.md`
-- Persona review: `/home/adam-stark/Desktop/code/pro-white-noise/docs/pro-white-noise-persona-review.md`
+- Repo: `~/code/pro-white-noise`
+- Local preview: `http://localhost:4173`
+- Persona file: `~/code/pro-white-noise/persona.md`
+- Persona review: `~/code/pro-white-noise/docs/pro-white-noise-persona-review.md`
 - The recommendation layer has recently been upgraded from placeholders to a real curated shortlist with verified outbound links and improved mobile card layout.
 
 ## Goal

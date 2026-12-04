@@ -4,9 +4,9 @@ Please perform a persona-based review of the current pro-white-noise website by 
 
 ## Context
 
-- Repo: `/home/adam-stark/Desktop/code/pro-white-noise`
-- Persona file: `/home/adam-stark/Desktop/code/pro-white-noise/persona.md`
-- Current local preview: `http://192.168.2.215:4173`
+- Repo: `~/code/pro-white-noise`
+- Persona file: `~/code/pro-white-noise/persona.md`
+- Current local preview: `http://localhost:4173`
 - Current goal: do not implement changes yet unless needed for inspection; first evaluate whether the current structure, copy, trust flow, and recommendation framing are already good enough from the perspective of the personas.
 
 ## What I want

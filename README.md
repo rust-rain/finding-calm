@@ -1,62 +1,79 @@
-# pro-white-noise
+# Finding Calm
 
-Static website prototype for the selected "Finding Calm" baby white-noise landing page.
+A small, honest guide to baby white noise. It explains what white noise may help with, how parents actually use it at home, lets you try three sample sounds, and ends with a short list of apps, playlists and machines. No affiliate links, no sponsors, no tracking.
 
-## Structure
+> **Not medical advice.** The site is an educational guide. If your baby was premature, has hearing concerns, or sleep stays difficult, ask a clinician. The site says this too, in several places.
 
-- `index.html` — main landing page
-- `assets/css/styles.css` — shared local styles for the site and legal pages
-- `assets/js/main.js` — local JavaScript entry point
-- `assets/images/` — local images for the main page
-- `assets/audio/` — local audio files for the sampler
-- `legal/` — privacy, disclosure, and imprint pages
-- `404.html`, `robots.txt`, `_headers`, and `netlify.toml` — static hosting support files
-- `docs/` — research, deployment notes, and project docs
-- `qa/` — QA plans, findings, and manual-review notes
-- `tasks.md` — short implementation checklist for v1
+## Why I built it
 
-## Run locally
+When our little one arrived, we found out that she falls asleep almost at once when she hears white noise. It felt like a small miracle, and I wanted to tell every tired parent I know. So I built a website about it.
 
-From the project directory:
+## One of my first agentic projects
 
-```bash
-python3 -m http.server 4173 --bind 0.0.0.0
-```
+This was one of my first projects to try agentic engineering, and the first one I built almost entirely from my phone. Mobile-first development, in the literal sense: I talked to my agent through OpenClaw, which was all I had set up back then. The design began in Google Stitch, Google's AI design tool (the first commit is named after it). From there it grew in small steps, between April 25 and May 30, 2026. While I worked on it the project was called `pro-white-noise`.
 
-Then open:
+## Why it never launched
 
-- `http://localhost:4173`
-- or from Ray's local network: `http://192.168.2.215:4173`
+It is a **finished prototype, not a launched product**. The page works, the smoke test passes, and the recommendations are researched. Before launch I noticed that I would have to look much harder at the evidence: how safe white noise really is for babies (how loud, how long, how close to the crib) and which products deserve a recommendation. The first excitement had also faded. And the project showed me how powerful agents are, so I decided to spend my limited time on more important projects.
 
-## Current status
+That is why a real domain, my legal imprint and the privacy-controller details are still placeholders (`findingcalm.parent`, an unfinished `legal/imprint.html`). The repo says so in `qa/bugs.md` and `docs/launch-checklist.md`. I would rather show you the honest state than polish it away.
 
-This is a near-launch static V1. The selected design is the baseline, local audio previews are wired up, researched recommendation cards are in place, and the site now includes stronger disclosure language, legal-page structure, metadata basics, favicon support, and analytics event hooks.
+I am publishing it in December 2026. The history is exactly as it happened. The early commits still show the official product images I first used for the recommendation cards. Before publishing I replaced them with my own illustrations and tidied a few local details in the docs, which is why the newest commits are from December.
 
-A few real launch blockers still remain before public release:
-- final production domain
-- GitHub remote connected to the deployment service
-- completed imprint details
-- completed privacy-controller / host / analytics details
-- final verification of outbound links
+## What is in it
 
-## Research and planning docs
+- **A one-page guide** with five sections: why white noise may help, how parents use it in real life (five everyday scenes), a sound sampler, a decision guide (playlist, app or machine?), and a shortlist.
+- **A sound sampler** with three loops (fan, ocean, rain). Only one plays at a time.
+- **A small shortlist:** 4 Spotify playlists, 3 apps, 3 sound machines. Each one comes with a trade-off, because nothing is perfect for every family.
+- **Light and dark mode**, and a layout made for phones, because that is where tired parents read it at 2 a.m. (I have only checked this in code review so far, not on real devices.)
+- **A disclosure page** that states how recommendations are chosen and that there is no monetization.
+- **Sources** for the claims about noise and sleep (PubMed and the American Academy of Pediatrics).
 
-- `docs/research-apps.md` — real app shortlist and tradeoff notes
-- `docs/research-products.md` — real sound-machine shortlist and tradeoff notes
-- `docs/research-spotify-playlists.md` — Spotify playlist shortlist and caveats
-- `docs/deployment-prep.md` — static-hosting and pre-launch checklist
+It is plain HTML, CSS and JavaScript. No build step, no framework, no backend.
 
-## QA / smoke test
-
-From the repo root:
+## Run it
 
 ```bash
-python3 scripts/smoke_test.py
-python3 scripts/check_outbound_links.py
+python3 -m http.server 4173
 ```
 
-The smoke test checks required static assets, internal file references, and old affiliate/sponsored launch wording. The outbound-link check verifies external recommendation/CDN links still return successful responses. See `docs/launch-checklist.md` for the final deployment runbook.
+Then open <http://localhost:4173>.
 
-## Planned deployment direction
+Two checks are included:
 
-Recommended V1 deployment is Netlify connected to GitHub, using the no-build static deploy defined in `netlify.toml`. Publish from the dedicated `production` branch. Build command: none. Publish directory: repository root (`.`). The `netlify.toml` file adds basic security headers and long-lived asset caching; `_headers` remains as a static-hosting fallback artifact.
+```bash
+python3 scripts/smoke_test.py          # files exist, internal links resolve, no affiliate wording
+python3 scripts/check_outbound_links.py  # external recommendation links still answer
+```
+
+The styles come from the Tailwind CDN, so you need an internet connection. That is fine for a prototype. For production I would compile it locally (see `docs/deployment-prep.md`). A Netlify setup for a no-build static deploy is in `netlify.toml`.
+
+## How it was built
+
+I use this repo as a small case study for working with agents on a product, not only on code. The useful part is less the site and more the way of working, which you can read in the files:
+
+- **Personas before pixels.** `persona.md` describes a few fictional parents (the exhausted night-feeder, the pragmatic working parent). Copy and recommendation choices were reviewed against them. The reports are in `docs/`.
+- **Research with sources, then a decision.** `docs/research-*.md` hold the research behind every recommendation, including the prices that were visible when I looked. The research prompts are in `prompts/`.
+- **Prompts are part of the project.** The briefs I gave the agents (structure, launch readiness, recommendation pass, image scenes) are kept in `prompts/`, so the work can be repeated and criticised.
+- **Parallel review.** For QA, several focused reviewers each took one area (navigation, audio and JavaScript, responsive UI, content and legal links). Their notes are in `qa/manual-test-runs/`.
+- **Honest about what was not tested.** The overnight QA pass says openly that it was a repo-based check and not a certification on real devices. Real-device testing is still an open task in `tasks.md`.
+- **Cheap, deterministic checks.** The smoke test and the link checker catch the boring mistakes, such as a missing file or the word "affiliate" slipping back in.
+- **A small Kanban in a file.** `tasks.md` is the source of truth: every task has an owner, a next step and acceptance criteria, and "review needed" means I look at it before it closes.
+
+## Pictures, sounds and names
+
+- **Code and text:** MIT, see [LICENSE](LICENSE).
+- **Hero and "how to use" pictures:** AI-generated. They show no real people. The scene descriptions are in `prompts/how-to-use-scenarios.md`.
+- **Product and app cards:** simple illustrations I drew as SVG. They are **not** official product photos (the earliest commits used those, see above). Product, app and playlist names belong to their owners, and I am not affiliated with any of them.
+- **Sounds:** the fan and ocean loops are short synthetic 10-second loops. The rain sample is a rain recording I found online and believed to be free to use. I no longer remember where it came from, so if it is yours, tell me and I will credit or remove it.
+
+## If I ever pick it up again
+
+1. Test on real phones and in two or three browsers.
+2. Pick a domain, finish the imprint and privacy page, and run the link checker against live URLs.
+3. Replace the Tailwind CDN with a compiled stylesheet.
+4. Add a proper social preview image.
+
+## Reuse it
+
+It is a static page, so fork it and change the words. Edit `index.html` for the content, `persona.md` and `prompts/` for your own audience, and keep the disclosure page honest. If you build something calm for tired parents from it, I would be glad to hear about it.
