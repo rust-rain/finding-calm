@@ -14,7 +14,11 @@ Move task cards between these sections as work changes:
 
 Keep cards small. Each task should have a stable ID, owner, next action, acceptance criteria, and evidence when available.
 
-## V1 decisions
+## Current direction (2026-12-13)
+
+The owner supports exploring transparent affiliate income after safety, evidence, legal and technical preparation. No affiliate links have been implemented or authorized for activation by this documentation change. See the [launch readiness review](docs/2026-12-13-launch-readiness-review.md) for prioritized next steps, limitations and release gates. The V1 decisions below record the earlier prototype plan; its no-affiliate and hosting assumptions must be revisited before a new launch.
+
+## Historical V1 decisions
 
 - No affiliate links for V1 or the near future.
 - The site should first earn trust, prove usefulness, and collect basic visitor-behavior signals later if useful.
