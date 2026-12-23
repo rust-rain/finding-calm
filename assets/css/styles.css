@@ -1,3 +1,39 @@
+/* Fonts are served from this site. Sources and licences: assets/fonts/README.md */
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../fonts/nunito-sans-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Material Symbols Outlined";
+  src: url("../fonts/material-symbols-subset.woff2") format("woff2");
+  font-display: block;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  overflow: hidden;
+  font-family: "Material Symbols Outlined";
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
 :root {
   --surface: #faf9f6;
   --surface-bright: #faf9f6;
@@ -494,4 +530,23 @@ html.dark .legal-card li { color: var(--on-surface-variant); }
   html:not(.light) .spotify-cover-panel .text-outline { color: #cfc6be !important; }
   html:not(.light) .spotify-cover-panel .text-on-surface { color: #fff7f0 !important; }
   html:not(.light) .audio-state { color: var(--primary-dim); }
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent);
+}
+
+.stats-row span {
+  overflow-wrap: anywhere;
+}
+
+.stats-bar {
+  grid-column: 1 / -1;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--primary);
 }

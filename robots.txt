@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /stats/
+Disallow: /api/
 
-# Sitemap will be added once the final production domain is chosen.
+Sitemap: https://precious-dango-692642.netlify.app/sitemap.xml
