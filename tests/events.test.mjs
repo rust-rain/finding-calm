@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { aggregate, deviceFrom, eventKey, languageFrom, LINKS, REASONS, SAMPLES, SECTIONS, shouldIgnore } from '../netlify/lib/events.mjs';
+import { aggregate, deviceFrom, eventKey, languageFrom, LINKS, REASONS, SAMPLES, SECTIONS, shouldIgnore, sourceFrom } from '../netlify/lib/events.mjs';
 import { storeName } from '../netlify/lib/store.mjs';
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1';
@@ -24,8 +24,14 @@ test('rejects unknown events, labels and prototype keys', () => {
 test('a hostile source cannot add key segments', () => {
   const key = eventKey({ event: 'view', label: 'home', source: '../a/b?<script>' + 'x'.repeat(500) }, { headers: headers(), country: 'x/y', now });
   assert.equal(key.split('/').length, 7);
-  assert.ok(key.length < 120);
-  assert.equal(eventKey({ event: 'view', label: 'home', source: '///' }, { headers: headers(), now }).split('/')[3], 'direct');
+  assert.equal(key.split('/')[3], 'other');
+  assert.equal(eventKey({ event: 'view', label: 'home', source: '///' }, { headers: headers(), now }).split('/')[3], 'other');
+});
+
+test('stores only known source names, never free text', () => {
+  const expected = { '': 'direct', WhatsApp: 'whatsapp', 'www.google.de': 'google', 'www.google.co.uk': 'google', 'l.facebook.com': 'facebook', 't.co': 'x', 'old.reddit.com': 'reddit', 'anna-schmidt': 'other', 'anna.example.com': 'other', 'google.evil.example': 'other', 'x.test': 'other', constructor: 'other' };
+  for (const [value, source] of Object.entries(expected)) assert.equal(sourceFrom(value), source, value);
+  assert.deepEqual(aggregate(['2026-12-24/view/home/anna-schmidt/phone/de/DE/1']).source, { other: 1 });
 });
 
 test('respects do-not-track signals and ignores bots', () => {

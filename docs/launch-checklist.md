@@ -14,7 +14,7 @@ flowchart LR
 ## Reading the counts
 
 - Page: `/stats/`. Raw numbers: `/api/stats`. They can lag by about a minute.
-- Share the page with `?from=name`, for example `/?from=whatsapp`, to see which place brought visitors.
+- Share the page with `?from=name`, for example `/?from=whatsapp`, to see which place brought visitors. Only the names in `SOURCES` (`netlify/lib/events.mjs`) are stored, for example whatsapp, telegram, friends, family, forum. Everything else becomes `other`.
 - Open `/?nocount=1` once on your own devices, so you do not count yourself.
 - Previews write to their own store (`events-preview`), never to the real one.
 - A new link, sample or answer needs its name in `netlify/lib/events.mjs`. `npm test` fails if it is missing.

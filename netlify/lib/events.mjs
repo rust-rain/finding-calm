@@ -28,6 +28,14 @@ export const LINKS = [
   'rohm-product-page',
 ];
 
+// Only these names are ever stored as a source. Anything else, such as a person's name in a link
+// or a private address, becomes "other" before it reaches the store.
+export const SOURCES = [
+  'direct', 'other', 'whatsapp', 'telegram', 'signal', 'instagram', 'facebook', 'reddit', 'linkedin', 'youtube', 'x',
+  'google', 'bing', 'duckduckgo', 'ecosia', 'github', 'email', 'friends', 'family', 'forum', 'flyer', 'test',
+];
+const SOURCE_HOSTS = { 't.co': 'x', 'x.com': 'x', 'twitter.com': 'x', 't.me': 'telegram', 'youtu.be': 'youtube', 'lnkd.in': 'linkedin', 'wa.me': 'whatsapp' };
+
 const ALLOWED_LABELS = {
   view: ['home'],
   section: SECTIONS,
@@ -40,16 +48,18 @@ const ALLOWED_LABELS = {
 const BOT_PATTERN = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|curl|wget|python|axios|node/i;
 const DIMENSIONS = ['source', 'device', 'language', 'country'];
 
-function slug(value, fallback) {
-  if (typeof value !== 'string') return fallback;
-  const cleaned = value
-    .toLowerCase()
-    .replace(/^www\./, '')
-    .replace(/[^a-z0-9.-]+/g, '-')
-    .replace(/^[-.]+|[-.]+$/g, '')
-    .slice(0, 40)
-    .replace(/[-.]+$/, '');
-  return cleaned || fallback;
+/** Maps a `?from=` name or a referring host to one of SOURCES. */
+export function sourceFrom(value) {
+  if (typeof value !== 'string' || !value) return 'direct';
+  const name = value.toLowerCase();
+  if (SOURCES.includes(name)) return name;
+  const host = name.replace(/^(www|m|l|lm|out|old)\./, '');
+  if (Object.hasOwn(SOURCE_HOSTS, host)) return SOURCE_HOSTS[host];
+  // google.de, google.co.uk, web.whatsapp.com: the name in front of the ending counts.
+  const withoutEnding = host.replace(/\.(?:com?\.[a-z]{2}|com|org|net|[a-z]{2})$/, '');
+  if (withoutEnding === host) return 'other';
+  const site = withoutEnding.split('.').pop();
+  return SOURCES.indexOf(site) > 1 ? site : 'other';
 }
 
 export function deviceFrom(userAgent = '') {
@@ -80,7 +90,7 @@ export function eventKey(body, { headers, country, now = new Date() }) {
     now.toISOString().slice(0, 10),
     body.event,
     body.label,
-    slug(body.source, 'direct'),
+    sourceFrom(body.source),
     deviceFrom(headers.get('user-agent') || ''),
     languageFrom(headers.get('accept-language') || ''),
     /^[A-Z]{2}$/.test(country || '') ? country : 'unknown',
@@ -105,7 +115,10 @@ export function aggregate(keys) {
     if (event === 'view') {
       result.views += 1;
       increment(result.days, day);
-      DIMENSIONS.forEach((dimension, index) => increment(result[dimension], rest[index]));
+      DIMENSIONS.forEach((dimension, index) => {
+        const value = rest[index];
+        increment(result[dimension], dimension === 'source' ? sourceFrom(value) : value);
+      });
     }
   }
 

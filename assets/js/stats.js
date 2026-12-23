@@ -20,7 +20,7 @@ function element(tag, text, className) {
   return node;
 }
 
-function addGroup(title, entries, views) {
+function addGroup(title, entries) {
   container.append(element('h2', title));
   if (!entries.length) {
     container.append(element('p', 'Nothing yet.'));
@@ -32,7 +32,7 @@ function addGroup(title, entries, views) {
     const row = element('div', undefined, 'stats-row');
     const bar = element('div', undefined, 'stats-bar');
     bar.style.width = `${(value / max) * 100}%`;
-    row.append(element('span', label), element('strong', `${value} of ${views}`), bar);
+    row.append(element('span', label), element('strong', String(value)), bar);
     container.append(row);
   });
 }
@@ -42,10 +42,10 @@ try {
   if (!response.ok) throw new Error(`Status ${response.status}`);
   const stats = await response.json();
 
-  status.textContent = `${stats.views} page views in total. Updated ${new Date(stats.generatedAt).toLocaleString()}.`;
-  addGroup('Page views per day', Object.entries(stats.days).sort().reverse().slice(0, 30), stats.views);
+  status.textContent = `Page views in total: ${stats.views}. Updated ${new Date(stats.generatedAt).toLocaleString()}.`;
+  addGroup('Page views per day', Object.entries(stats.days).sort().reverse().slice(0, 30));
   GROUPS.forEach(([title, pick]) => {
-    addGroup(title, Object.entries(pick(stats) || {}).sort((a, b) => b[1] - a[1]), stats.views);
+    addGroup(title, Object.entries(pick(stats) || {}).sort((a, b) => b[1] - a[1]));
   });
 } catch (error) {
   status.textContent = 'The numbers could not be loaded. Please try again in a minute.';

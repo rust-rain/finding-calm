@@ -88,15 +88,24 @@ const NO_COUNT_KEY = 'finding-calm-no-count';
 const pageParams = new URLSearchParams(window.location.search);
 const sentEvents = new Set();
 
+// ?nocount=1 and ?nocount=0 set the choice once, when the page opens.
+const countingParam = pageParams.get('nocount');
+try {
+  if (countingParam === '1') window.localStorage.setItem(NO_COUNT_KEY, '1');
+  if (countingParam === '0') window.localStorage.removeItem(NO_COUNT_KEY);
+} catch (error) {
+  // Without storage, ?nocount=1 still works for this page view.
+}
+
+// Read before every event, so that switching counting off also reaches tabs that are already open.
 function isCountingOff() {
   try {
-    const choice = pageParams.get('nocount');
-    if (choice === '1') window.localStorage.setItem(NO_COUNT_KEY, '1');
-    if (choice === '0') window.localStorage.removeItem(NO_COUNT_KEY);
-    return choice === '1' || window.localStorage.getItem(NO_COUNT_KEY) === '1';
+    const stored = window.localStorage.getItem(NO_COUNT_KEY);
+    if (stored === '1') return true;
   } catch (error) {
-    return pageParams.get('nocount') === '1';
+    // Fall through to the address.
   }
+  return countingParam === '1';
 }
 
 function getSource() {
@@ -111,12 +120,11 @@ function getSource() {
   }
 }
 
-const countingOff = isCountingOff();
 const visitSource = getSource();
 
 function count(event, label) {
   const id = `${event}/${label}`;
-  if (countingOff || sentEvents.has(id)) return;
+  if (sentEvents.has(id) || isCountingOff()) return;
   sentEvents.add(id);
 
   fetch('/api/event', {
@@ -238,6 +246,8 @@ function stopCurrentAudio() {
     activeFallbackAudio.currentTime = 0;
     activeFallbackAudio = null;
   }
+
+  if (pendingCard) getCardAudio(pendingCard)?.pause();
 
   const cardsToReset = new Set([activeCard, pendingCard].filter(Boolean));
   cardsToReset.forEach((card) => setCardState(card, false, false));
@@ -444,4 +454,8 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('main section[id], #faq').forEach((section) => sectionObserver.observe(section));
 }
 
-window.addEventListener('pagehide', stopCurrentAudio);
+window.addEventListener('pagehide', () => {
+  // A new token also cancels a sample that is still loading.
+  audioRequestToken += 1;
+  stopCurrentAudio();
+});

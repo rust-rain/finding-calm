@@ -31,7 +31,7 @@ flowchart LR
 3. Why did they come? (one-tap question)
 4. Which language and country are they from, and which shared link brought them (`?from=name`)?
 
-Every event is sent at most once per page view, so a count means "page views in which this happened".
+Every event is sent at most once per page view, so a count means "page views in which this happened". Sources are stored only from a fixed list, never as free text.
 
 ## Acceptance checks
 

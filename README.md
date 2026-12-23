@@ -18,11 +18,11 @@ This was one of my first projects to try agentic engineering, and the first one 
 
 For half a year it was a **finished prototype, not a launched product**. Before launch I noticed that I would have to look much harder at the evidence: how safe white noise really is for babies (how loud, how long, how close to the crib) and which products deserve a recommendation. The first excitement had also faded. And the project showed me how powerful agents are, so I decided to spend my limited time on more important projects.
 
-For the launch in December 2026 the evidence was checked again. Two of the four citations named the wrong authors, one machine was described wrongly as portable, and two pictures broke the page's own safety advice. All of that is corrected. Still open: nobody with medical training has reviewed the page, and the products have not been tested. The history is exactly as it happened. The early commits still show the official product images I first used for the recommendation cards. Before publishing I replaced them with my own illustrations and tidied a few local details in the docs, which is why the newest commits are from December.
+For the launch in December 2026 the evidence was checked again. Two of the four citations named the wrong authors, one machine was described wrongly as portable, and several pictures broke the page's own safety advice. All of that is corrected. Still open: nobody with medical training has reviewed the page, and the products have not been tested. The history is exactly as it happened. The early commits still show the official product images I first used for the recommendation cards. Before publishing I replaced them with my own illustrations and tidied a few local details in the docs, which is why the newest commits are from December.
 
 ## What is in it
 
-- **A one-page guide** with five sections: why white noise may help, how parents use it in real life (five everyday scenes), a sound sampler, a decision guide (playlist, app or machine?), and a shortlist.
+- **A one-page guide** with five sections: why white noise may help, how parents use it in real life (three everyday scenes), a sound sampler, a decision guide (playlist, app or machine?), and a shortlist.
 - **A sound sampler** with three loops (fan, ocean, brown noise). Only one plays at a time.
 - **A small shortlist:** 4 Spotify playlists, 3 apps, 3 sound machines. Each one comes with a trade-off, because nothing is perfect for every family.
 - **Light and dark mode**, and a layout made for phones, because that is where tired parents read it at 2 a.m. (Checked in Chrome at phone and desktop sizes, not yet on a real iPhone.)
