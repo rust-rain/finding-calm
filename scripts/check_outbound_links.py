@@ -11,9 +11,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 HTML_FILES = [ROOT / "index.html", ROOT / "404.html", *sorted((ROOT / "legal").glob("*.html"))]
 SKIP_HOST_SNIPPETS = (
-    "fonts.googleapis.com",
-    "fonts.gstatic.com",
-    "findingcalm.parent",
+    "precious-dango-692642.netlify.app",
 )
 
 

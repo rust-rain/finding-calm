@@ -1,6 +1,8 @@
 # Finding Calm
 
-A small, honest guide to baby white noise. It explains what white noise may help with, how parents actually use it at home, lets you try three sample sounds, and ends with a short list of apps, playlists and machines. No affiliate links, no sponsors, no tracking.
+A small, honest guide to baby white noise. It explains what white noise may help with, how parents actually use it at home, lets you try three sample sounds, and ends with a short list of apps, playlists and machines. No affiliate links, no sponsors, no cookies. Visits are counted without identifying anyone.
+
+**Live since December 2026:** <https://precious-dango-692642.netlify.app>. What changed for the launch, and why, is in [the launch spec](docs/2026-12-23-v1-launch-spec.md). What visitors do is public too: [the counts](https://precious-dango-692642.netlify.app/stats/).
 
 > **Not medical advice.** The site is an educational guide. If your baby was premature, has hearing concerns, or sleep stays difficult, ask a clinician. The site says this too, in several places.
 
@@ -12,41 +14,42 @@ When our little one arrived, we found out that she falls asleep almost at once w
 
 This was one of my first projects to try agentic engineering, and the first one I built almost entirely from my phone. Mobile-first development, in the literal sense: I talked to my agent through OpenClaw, which was all I had set up back then. The design began in Google Stitch, Google's AI design tool (the first commit is named after it). From there it grew in small steps, between April 25 and May 30, 2026. While I worked on it the project was called `pro-white-noise`.
 
-## Why it never launched
+## Why it did not launch in May
 
-It is a **finished prototype, not a launched product**. The page works, the smoke test passes, and the recommendations are researched. Before launch I noticed that I would have to look much harder at the evidence: how safe white noise really is for babies (how loud, how long, how close to the crib) and which products deserve a recommendation. The first excitement had also faded. And the project showed me how powerful agents are, so I decided to spend my limited time on more important projects.
+For half a year it was a **finished prototype, not a launched product**. Before launch I noticed that I would have to look much harder at the evidence: how safe white noise really is for babies (how loud, how long, how close to the crib) and which products deserve a recommendation. The first excitement had also faded. And the project showed me how powerful agents are, so I decided to spend my limited time on more important projects.
 
-That is why a real domain, my legal imprint and the privacy-controller details are still placeholders (`findingcalm.parent`, an unfinished `legal/imprint.html`). The repo says so in `qa/bugs.md` and `docs/launch-checklist.md`. I would rather show you the honest state than polish it away.
-
-I am publishing it in December 2026. The history is exactly as it happened. The early commits still show the official product images I first used for the recommendation cards. Before publishing I replaced them with my own illustrations and tidied a few local details in the docs, which is why the newest commits are from December.
+For the launch in December 2026 the evidence was checked again. Two of the four citations named the wrong authors, one machine was described wrongly as portable, and two pictures broke the page's own safety advice. All of that is corrected. Still open: nobody with medical training has reviewed the page, and the products have not been tested. The history is exactly as it happened. The early commits still show the official product images I first used for the recommendation cards. Before publishing I replaced them with my own illustrations and tidied a few local details in the docs, which is why the newest commits are from December.
 
 ## What is in it
 
 - **A one-page guide** with five sections: why white noise may help, how parents use it in real life (five everyday scenes), a sound sampler, a decision guide (playlist, app or machine?), and a shortlist.
-- **A sound sampler** with three loops (fan, ocean, rain). Only one plays at a time.
+- **A sound sampler** with three loops (fan, ocean, brown noise). Only one plays at a time.
 - **A small shortlist:** 4 Spotify playlists, 3 apps, 3 sound machines. Each one comes with a trade-off, because nothing is perfect for every family.
-- **Light and dark mode**, and a layout made for phones, because that is where tired parents read it at 2 a.m. (I have only checked this in code review so far, not on real devices.)
+- **Light and dark mode**, and a layout made for phones, because that is where tired parents read it at 2 a.m. (Checked in Chrome at phone and desktop sizes, not yet on a real iPhone.)
 - **A disclosure page** that states how recommendations are chosen and that there is no monetization.
 - **Sources** for the claims about noise and sleep (PubMed and the American Academy of Pediatrics).
 
-It is plain HTML, CSS and JavaScript. No build step, no framework, no backend.
+It is plain HTML, CSS and JavaScript. A small build script compiles the styles and copies only the public files. Two small Netlify Functions count events and return the totals.
 
 ## Run it
 
 ```bash
-python3 -m http.server 4173
+npm install
+npm run build
+python3 -m http.server 4173 --directory dist
 ```
 
 Then open <http://localhost:4173>.
 
-Two checks are included:
+The counting only works on Netlify; locally the page simply ignores the missing endpoint. The checks:
 
 ```bash
+npm test                               # event counting, and every link on the page is countable
 python3 scripts/smoke_test.py          # files exist, internal links resolve, no affiliate wording
 python3 scripts/check_outbound_links.py  # external recommendation links still answer
 ```
 
-The styles come from the Tailwind CDN, so you need an internet connection. That is fine for a prototype. For production I would compile it locally (see `docs/deployment-prep.md`). A Netlify setup for a no-build static deploy is in `netlify.toml`.
+How to publish, read the counts and roll back is in [docs/launch-checklist.md](docs/launch-checklist.md).
 
 ## How it was built
 
@@ -65,14 +68,12 @@ I use this repo as a small case study for working with agents on a product, not 
 - **Code and text:** MIT, see [LICENSE](LICENSE).
 - **Hero and "how to use" pictures:** AI-generated. They show no real people. The scene descriptions are in `prompts/how-to-use-scenarios.md`.
 - **Product and app cards:** simple illustrations I drew as SVG. They are **not** official product photos (the earliest commits used those, see above). Product, app and playlist names belong to their owners, and I am not affiliated with any of them.
-- **Sounds:** the fan and ocean loops are short synthetic 10-second loops. The rain sample is a rain recording I found online and believed to be free to use. I no longer remember where it came from, so if it is yours, tell me and I will credit or remove it.
+- **Sounds:** three short synthetic 10-second loops. `scripts/generate_brown_noise.py` makes the brown noise. An earlier version had a rain recording of unknown origin, which was removed.
+- **Fonts:** see [assets/fonts/README.md](assets/fonts/README.md).
 
-## If I ever pick it up again
+## Next
 
-1. Test on real phones and in two or three browsers.
-2. Pick a domain, finish the imprint and privacy page, and run the link checker against live URLs.
-3. Replace the Tailwind CDN with a compiled stylesheet.
-4. Add a proper social preview image.
+See [tasks.md](tasks.md).
 
 ## Reuse it
 

@@ -7,10 +7,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = [ROOT / "index.html", ROOT / "404.html", *sorted((ROOT / "legal").glob("*.html"))]
+HTML_FILES = [ROOT / "index.html", ROOT / "404.html", *sorted((ROOT / "legal").glob("*.html")), ROOT / "stats/index.html"]
 BLOCKED_PATTERNS = {
     'sponsored rel': r'rel="[^"]*sponsored',
     'old affiliate possibility copy': r'may include affiliate|may be affiliate links|Some recommendation links may',
+    'launch placeholder': r'findingcalm\.parent|before launch|\[legal name\]|to be completed',
+    'third-party asset': r'<(?:script|img|audio)[^>]+src="https?://|<link[^>]+rel="(?:stylesheet|preconnect)"[^>]+https?://|cdn\.tailwindcss|fonts\.googleapis',
     'commission launch copy': r'earn a commission at no extra cost',
 }
 
@@ -37,14 +39,16 @@ def check_internal_refs() -> None:
                 value = raw.split("#", 1)[0].split("?", 1)[0]
                 if not value:
                     continue
-                target = (path.parent / value).resolve()
+                if value == "assets/css/tailwind.css":  # written by `npm run build`
+                    continue
+                target = (ROOT / value.lstrip("/") if value.startswith("/") else path.parent / value).resolve()
                 if not target.exists():
                     missing.append(f"{path.relative_to(ROOT)} {attr}=\"{raw}\"")
     if missing:
         fail("missing internal refs:\n" + "\n".join(missing))
 
 
-def check_no_old_affiliate_behavior() -> None:
+def check_blocked_patterns() -> None:
     haystack = "\n".join(path.read_text(encoding="utf-8") for path in HTML_FILES)
     for label, pattern in BLOCKED_PATTERNS.items():
         if re.search(pattern, haystack, re.IGNORECASE):
@@ -58,8 +62,7 @@ def check_required_assets() -> None:
         ROOT / "assets/images/favicon.svg",
         ROOT / "assets/audio/white-noise-fan.wav",
         ROOT / "assets/audio/ocean-waves-loop.wav",
-        ROOT / "assets/audio/gentle-rain-custom.mp3",
-        ROOT / "_headers",
+        ROOT / "assets/audio/brown-noise.wav",
         ROOT / "netlify.toml",
         ROOT / "robots.txt",
     ]
@@ -71,7 +74,7 @@ def check_required_assets() -> None:
 def main() -> None:
     check_html_files_exist()
     check_internal_refs()
-    check_no_old_affiliate_behavior()
+    check_blocked_patterns()
     check_required_assets()
     print(f"OK: smoke test passed for {len(HTML_FILES)} HTML files")
 

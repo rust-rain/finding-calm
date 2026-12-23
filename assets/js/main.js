@@ -80,36 +80,53 @@ let activeCard = null;
 let activeFallbackAudio = null;
 let pendingCard = null;
 let audioRequestToken = 0;
+let minuteTimer = null;
 
-const analyticsConfig = window.FINDING_CALM_ANALYTICS || {
-  provider: 'none',
-  enabled: false,
-};
+// Anonymous counting: no cookies and no visitor ID. Each event is sent at most once per page view.
+// See /legal/privacy for the explanation and netlify/lib/events.mjs for everything that is stored.
+const NO_COUNT_KEY = 'finding-calm-no-count';
+const pageParams = new URLSearchParams(window.location.search);
+const sentEvents = new Set();
 
-function trackEvent(name, payload = {}) {
-  const detail = {
-    name,
-    ...payload,
-    ts: new Date().toISOString(),
-  };
-
-  window.dispatchEvent(new CustomEvent('findingcalm:track', { detail }));
-
-  if (!analyticsConfig.enabled) return;
-
-  if (analyticsConfig.provider === 'plausible' && typeof window.plausible === 'function') {
-    window.plausible(name, { props: payload });
-    return;
+function isCountingOff() {
+  try {
+    const choice = pageParams.get('nocount');
+    if (choice === '1') window.localStorage.setItem(NO_COUNT_KEY, '1');
+    if (choice === '0') window.localStorage.removeItem(NO_COUNT_KEY);
+    return choice === '1' || window.localStorage.getItem(NO_COUNT_KEY) === '1';
+  } catch (error) {
+    return pageParams.get('nocount') === '1';
   }
+}
 
-  if (analyticsConfig.provider === 'umami' && typeof window.umami?.track === 'function') {
-    window.umami.track(name, payload);
-    return;
-  }
+function getSource() {
+  const from = pageParams.get('from');
+  if (from) return from;
 
-  if (analyticsConfig.provider === 'custom' && typeof analyticsConfig.handler === 'function') {
-    analyticsConfig.handler({ name, payload });
+  try {
+    const { hostname } = new URL(document.referrer);
+    return hostname === window.location.hostname ? 'direct' : hostname;
+  } catch (error) {
+    return 'direct';
   }
+}
+
+const countingOff = isCountingOff();
+const visitSource = getSource();
+
+function count(event, label) {
+  const id = `${event}/${label}`;
+  if (countingOff || sentEvents.has(id)) return;
+  sentEvents.add(id);
+
+  fetch('/api/event', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event, label, source: visitSource }),
+    keepalive: true,
+  }).catch(() => {
+    // Counting must never get in the way of the page.
+  });
 }
 
 function setCardState(card, isActive, isPlaying, options = {}) {
@@ -130,10 +147,8 @@ function setCardState(card, isActive, isPlaying, options = {}) {
     state.textContent = isStarting
       ? 'Starting…'
       : isPlaying
-        ? 'Playing with seamless loop'
-        : isActive
-          ? 'Ready to replay'
-          : 'Tap anywhere to preview';
+        ? 'Playing. Tap to stop'
+        : 'Tap to play';
   }
 }
 
@@ -150,6 +165,8 @@ function ensureAudioContext() {
   if (!AudioContextClass) return null;
 
   if (!audioContext) {
+    // Without this, iPhones stay silent while the ring switch is off.
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
     audioContext = new AudioContextClass();
     masterGain = audioContext.createGain();
     masterGain.gain.value = 1;
@@ -209,6 +226,8 @@ function clearScheduledPlayback(playback) {
 }
 
 function stopCurrentAudio() {
+  window.clearTimeout(minuteTimer);
+
   if (activePlayback) {
     clearScheduledPlayback(activePlayback);
     activePlayback = null;
@@ -332,10 +351,6 @@ async function toggleCard(card) {
         : `${card.dataset.title} stopped.`;
     }
 
-    if (isStoppingActiveCard) {
-      trackEvent('audio_stop', { sample: card.dataset.title || 'unknown' });
-    }
-
     return;
   }
 
@@ -358,15 +373,11 @@ async function toggleCard(card) {
     activeCard = card;
     pendingCard = null;
     setCardState(card, true, true);
-    trackEvent('audio_play', {
-      sample: card.dataset.title || 'unknown',
-      playbackMode: seamlessResult.started ? 'seamless_loop' : 'standard_loop',
-    });
+    count('audio-play', card.dataset.sample);
+    minuteTimer = window.setTimeout(() => count('audio-minute', card.dataset.sample), 60_000);
 
     if (audioStatus) {
-      audioStatus.textContent = seamlessResult.started
-        ? `${card.dataset.title} is now playing with a seamless crossfaded loop.`
-        : `${card.dataset.title} is now playing in a standard loop.`;
+      audioStatus.textContent = `${card.dataset.title} is playing.`;
     }
   } catch (error) {
     if (isCurrentAudioRequest(requestToken)) {
@@ -405,16 +416,32 @@ audioCards.forEach((card) => {
   });
 });
 
-document.querySelectorAll('[data-track]').forEach((element) => {
-  element.addEventListener('click', () => {
-    trackEvent(element.dataset.track, {
-      category: element.dataset.trackCategory || 'general',
-      label: element.dataset.trackLabel || element.textContent.trim(),
-      href: element.getAttribute('href') || '',
-    });
-  });
+document.querySelectorAll('[data-track-link]').forEach((link) => {
+  link.addEventListener('click', () => count('outbound-click', link.dataset.trackLink));
 });
 
-window.addEventListener('beforeunload', () => {
-  stopCurrentAudio();
-});
+const reasons = document.querySelector('[data-reasons]');
+if (reasons) {
+  reasons.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-reason]');
+    if (!button) return;
+    count('reason', button.dataset.reason);
+    reasons.querySelector('[data-reasons-status]').textContent = 'Thank you. That helps.';
+    reasons.querySelector('[data-reasons-options]').remove();
+  });
+}
+
+if (audioCards.length) count('view', 'home');
+
+if ('IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+      count('section', entry.target.id);
+      sectionObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+
+  document.querySelectorAll('main section[id], #faq').forEach((section) => sectionObserver.observe(section));
+}
+
+window.addEventListener('pagehide', stopCurrentAudio);

@@ -18,7 +18,7 @@ Use this file for confirmed or suspected defects found during QA.
 ---
 
 ## BUG-001 — Hero headline is missing a space
-- **Status:** open
+- **Status:** fixed (2026-12-23: the space is in the markup since May)
 - **Severity:** low
 - **Area:** homepage hero copy
 - **Environment:** all browsers / all viewports (markup issue)
@@ -33,7 +33,7 @@ Use this file for confirmed or suspected defects found during QA.
 - **Notes:** Cosmetic but user-visible on first screen.
 
 ## BUG-002 — Unhandled localStorage access can break JS startup
-- **Status:** open
+- **Status:** fixed (2026-12-23: storage access is guarded; retested)
 - **Severity:** high
 - **Area:** theme toggle / global JS initialization
 - **Environment:** storage-restricted or privacy-restricted browser contexts
@@ -48,7 +48,7 @@ Use this file for confirmed or suspected defects found during QA.
 - **Notes:** Needs browser verification in a restricted storage context, but the code risk is clear.
 
 ## BUG-003 — Rapid audio switching can lead to overlapping playback
-- **Status:** needs-retest
+- **Status:** fixed (2026-12-23: rapid switching retested in Chrome, one sample plays)
 - **Severity:** high
 - **Area:** audio sampler
 - **Environment:** likely reproducible in real browsers during rapid interaction
@@ -63,7 +63,7 @@ Use this file for confirmed or suspected defects found during QA.
 - **Notes:** Code was hardened in the V1-017 sprint; still requires real browser/mobile rapid-tap verification before marking fixed.
 
 ## BUG-004 — Extra top gap on legal and 404 pages
-- **Status:** open
+- **Status:** fixed (2026-12-23: the top offset only applies to the page with the fixed header)
 - **Severity:** medium
 - **Area:** legal pages / 404 layout
 - **Environment:** all browsers / all viewports
@@ -78,7 +78,7 @@ Use this file for confirmed or suspected defects found during QA.
 - **Notes:** Confirm visual impact in-browser; structurally confirmed from CSS.
 
 ## BUG-005 — Placeholder production URLs remain in launch metadata
-- **Status:** blocked
+- **Status:** fixed (2026-12-23: the build sets the real address)
 - **Severity:** high
 - **Area:** SEO / social metadata / launch readiness
 - **Environment:** production launch
@@ -93,7 +93,7 @@ Use this file for confirmed or suspected defects found during QA.
 - **Notes:** Known launch blocker until final domain is chosen.
 
 ## BUG-006 — Legal pages are not yet complete for public launch
-- **Status:** blocked
+- **Status:** open (2026-12-23: texts are final; postal address and email are still missing, see tasks.md V1-020)
 - **Severity:** high
 - **Area:** legal / compliance / launch readiness
 - **Environment:** production launch
