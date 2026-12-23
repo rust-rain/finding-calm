@@ -9,6 +9,7 @@ flowchart LR
 
 - Netlify project: `precious-dango-692642`. Production branch: `main`. Build settings are in `netlify.toml`; only `dist/` is published.
 - On Netlify's credit-based Free plan there are 300 credits a month and no automatic charges. A production deploy costs 15, one GB of traffic 20. Previews are free, so **collect changes in one pull request**. (Checked in December 2026; which plan this account uses was not visible.)
+- The build adds a fingerprint (`?v=…`) to every file a page uses. A changed picture or script therefore reaches returning visitors at once.
 - Before merging: `npm test`, `python3 scripts/smoke_test.py`, `python3 scripts/check_outbound_links.py`, and a look at the preview on a phone.
 
 ## Reading the counts

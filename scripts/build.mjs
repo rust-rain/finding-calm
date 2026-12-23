@@ -1,5 +1,6 @@
 // Builds dist/, the only folder that is published. Run with `npm run build`.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -31,23 +32,34 @@ for (const name of ['index.html', '404.html', 'robots.txt', 'assets', 'legal', '
   cpSync(join(ROOT, name), join(DIST, name), { recursive: true });
 }
 
+execFileSync(
+  process.execPath,
+  [join(ROOT, 'node_modules/tailwindcss/lib/cli.js'), '-c', 'tailwind.config.js', '-i', 'tailwind.input.css', '-o', 'dist/assets/css/tailwind.css', '--minify'],
+  { cwd: ROOT, stdio: 'inherit' },
+);
+
+/**
+ * Adds a fingerprint of the content, so that a changed file is never served from an old browser cache.
+ * Fonts are left out: the stylesheet asks for them without one, and a second address would load them twice.
+ */
+function addFingerprints(html) {
+  return html.replace(/(?<=")([^"\s]*?)(assets\/(?!fonts\/)[^"?#\s]+)(?=")/g, (reference, prefix, path) => {
+    const hash = createHash('sha256').update(readFileSync(join(DIST, path))).digest('hex').slice(0, 10);
+    return `${prefix}${path}?v=${hash}`;
+  });
+}
+
 const contact = operatorContact();
 for (const name of readdirSync(DIST, { recursive: true })) {
   if (!/\.(html|txt)$/.test(name)) continue;
   const file = join(DIST, name);
   const text = readFileSync(file, 'utf8').replaceAll(SOURCE_URL, SITE_URL).replaceAll('<!-- OPERATOR_CONTACT -->', contact);
-  writeFileSync(file, text);
+  writeFileSync(file, name.endsWith('.html') ? addFingerprints(text) : text);
 }
 
 writeFileSync(
   join(DIST, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.map((page) => `  <url><loc>${SITE_URL}${page}</loc></url>`).join('\n')}\n</urlset>\n`,
-);
-
-execFileSync(
-  process.execPath,
-  [join(ROOT, 'node_modules/tailwindcss/lib/cli.js'), '-c', 'tailwind.config.js', '-i', 'tailwind.input.css', '-o', 'dist/assets/css/tailwind.css', '--minify'],
-  { cwd: ROOT, stdio: 'inherit' },
 );
 
 console.log(`Built dist/ for ${SITE_URL}`);
