@@ -16,13 +16,18 @@ flowchart LR
 
 - Page: `/stats/`. Raw numbers: `/api/stats`. They can lag by about a minute.
 - Share the page with `?from=name`, for example `/?from=whatsapp`, to see which place brought visitors. Only the names in `SOURCES` (`netlify/lib/events.mjs`) are stored, for example whatsapp, telegram, friends, family, forum. Everything else becomes `other`.
+- The top of the page shows the way from looking to asking for more, with a range for every share. How to read it: [learning plan](learning-plan.md). Visits with `?from=test` are left out there.
 - Open `/?nocount=1` once on your own devices, so you do not count yourself.
 - Previews write to their own store (`events-preview`), never to the real one.
-- A new link, sample or answer needs its name in `netlify/lib/events.mjs`. `npm test` fails if it is missing.
+- A new link, sample, question, idea or answer needs its name in `netlify/lib/events.mjs`. `npm test` fails if it is missing.
 
 ## Imprint and address
 
 Set `IMPRINT_ADDRESS` (lines separated by `;`) and `IMPRINT_EMAIL` in Netlify under *Project configuration → Environment variables*, then trigger a deploy. They appear in the imprint and the privacy page and stay out of this public repository.
+
+## Newsletter
+
+Off until the imprint is complete and `NEWSLETTER_USERNAME` is set. Steps: [newsletter.md](newsletter.md).
 
 ## Name and domain
 

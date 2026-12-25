@@ -3,8 +3,10 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { applyNewsletter, newsletterMode } from './newsletter.mjs';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(ROOT, 'dist');
 const SOURCE_URL = 'https://precious-dango-692642.netlify.app';
 // Netlify sets URL to the site's main address, so a renamed site or a new domain needs no code change.
@@ -50,11 +52,13 @@ function addFingerprints(html) {
 }
 
 const contact = operatorContact();
+const newsletter = newsletterMode(process.env);
+console.log(`Newsletter form: ${newsletter.mode}${newsletter.missing.length ? ` (missing: ${newsletter.missing.join(', ')})` : ''}`);
 for (const name of readdirSync(DIST, { recursive: true })) {
   if (!/\.(html|txt)$/.test(name)) continue;
   const file = join(DIST, name);
   const text = readFileSync(file, 'utf8').replaceAll(SOURCE_URL, SITE_URL).replaceAll('<!-- OPERATOR_CONTACT -->', contact);
-  writeFileSync(file, name.endsWith('.html') ? addFingerprints(text) : text);
+  writeFileSync(file, name.endsWith('.html') ? addFingerprints(applyNewsletter(text, newsletter)) : text);
 }
 
 writeFileSync(

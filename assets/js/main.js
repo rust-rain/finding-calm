@@ -83,10 +83,12 @@ let audioRequestToken = 0;
 let minuteTimer = null;
 
 // Anonymous counting: no cookies and no visitor ID. Each event is sent at most once per page view.
+// The page view id lives only in this variable. It is gone when the page is closed or reloaded.
 // See /legal/privacy for the explanation and netlify/lib/events.mjs for everything that is stored.
 const NO_COUNT_KEY = 'finding-calm-no-count';
 const pageParams = new URLSearchParams(window.location.search);
 const sentEvents = new Set();
+const pageViewId = Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) => byte.toString(16).padStart(2, '0')).join('');
 
 // ?nocount=1 and ?nocount=0 set the choice once, when the page opens.
 const countingParam = pageParams.get('nocount');
@@ -130,7 +132,7 @@ function count(event, label) {
   fetch('/api/event', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ event, label, source: visitSource }),
+    body: JSON.stringify({ event, label, source: visitSource, view: pageViewId }),
     keepalive: true,
   }).catch(() => {
     // Counting must never get in the way of the page.
@@ -441,7 +443,71 @@ if (reasons) {
   });
 }
 
-if (audioCards.length) count('view', 'home');
+document.querySelectorAll('details[data-question]').forEach((question) => {
+  question.addEventListener('toggle', () => {
+    if (question.open) count('question', question.id);
+  });
+});
+
+// A link such as /#q-hearing opens that answer, so a single answer can be shared.
+function openLinkedQuestion() {
+  const question = document.getElementById(window.location.hash.slice(1));
+  if (question?.matches('details[data-question]')) question.open = true;
+}
+openLinkedQuestion();
+window.addEventListener('hashchange', openLinkedQuestion);
+
+const ideas = document.querySelector('[data-ideas]');
+if (ideas) {
+  const steps = { idea: ideas.querySelector('[data-idea-step]'), price: ideas.querySelector('[data-price-step]'), thanks: ideas.querySelector('[data-thanks-step]') };
+  let chosenIdea = null;
+
+  const showStep = (name) => {
+    Object.entries(steps).forEach(([key, step]) => { step.hidden = key !== name; });
+    steps[name].focus();
+  };
+
+  ideas.addEventListener('click', (event) => {
+    const ideaButton = event.target.closest('[data-idea]');
+    const priceButton = event.target.closest('[data-price]');
+
+    if (ideaButton) {
+      chosenIdea = ideaButton.dataset.idea;
+      count('idea', chosenIdea);
+      ideas.querySelector('[data-chosen-idea]').textContent = ideaButton.dataset.title || '';
+      showStep(chosenIdea === 'none' ? 'thanks' : 'price');
+    } else if (priceButton) {
+      count('price', `${chosenIdea}-${priceButton.dataset.price}`);
+      showStep('thanks');
+    }
+  });
+}
+
+const newsletterForm = document.querySelector('[data-newsletter-form]');
+if (newsletterForm) {
+  newsletterForm.addEventListener('submit', (event) => {
+    count('signup', 'sent');
+    const isPreview = newsletterForm.dataset.newsletterForm === 'preview';
+    if (isPreview) event.preventDefault();
+    newsletterForm.querySelector('[data-newsletter-status]').textContent = isPreview
+      ? 'This is a preview. Your address was not sent anywhere.'
+      : 'Almost done: please finish in the new tab, then click the link in the email we send you.';
+  });
+}
+
+if (audioCards.length) {
+  count('view', 'home');
+
+  // Only time with the page in front counts, so a forgotten tab does not look like interest.
+  const timeLabels = { 30: '30s', 120: '2min', 300: '5min' };
+  let visibleSeconds = 0;
+  const visibleTimer = window.setInterval(() => {
+    if (document.visibilityState !== 'visible') return;
+    visibleSeconds += 1;
+    if (timeLabels[visibleSeconds]) count('time', timeLabels[visibleSeconds]);
+    if (visibleSeconds >= 300) window.clearInterval(visibleTimer);
+  }, 1000);
+}
 
 if ('IntersectionObserver' in window) {
   const sectionObserver = new IntersectionObserver((entries) => {
@@ -451,7 +517,7 @@ if ('IntersectionObserver' in window) {
     });
   }, { rootMargin: '-50% 0px -50% 0px' });
 
-  document.querySelectorAll('main section[id], #faq').forEach((section) => sectionObserver.observe(section));
+  document.querySelectorAll('main section[id]').forEach((section) => sectionObserver.observe(section));
 }
 
 window.addEventListener('pagehide', () => {
