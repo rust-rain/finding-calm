@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
-import { eventKey, shouldIgnore } from '../lib/events.mjs';
+import { eventKey, pageViewId, shouldIgnore } from '../lib/events.mjs';
 import { storeName } from '../lib/store.mjs';
 
 const MAX_BODY_BYTES = 512;
@@ -22,7 +22,7 @@ export default async (request, context) => {
   const key = eventKey(body, { headers: request.headers, country: context.geo?.country?.code });
   if (!key) return new Response('Unknown event', { status: 400 });
 
-  await getStore(storeName(context)).set(`${key}/${randomUUID()}`, '1');
+  await getStore(storeName(context)).set(`${key}/${pageViewId(body) || randomUUID()}`, '1');
   return new Response(null, { status: 204 });
 };
 

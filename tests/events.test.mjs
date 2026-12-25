@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { aggregate, deviceFrom, eventKey, languageFrom, LINKS, REASONS, SAMPLES, SECTIONS, shouldIgnore, sourceFrom } from '../netlify/lib/events.mjs';
+import { aggregate, deviceFrom, eventKey, IDEAS, journey, languageFrom, LINKS, pageViewId, PRICE_ANSWERS, QUESTIONS, REASONS, SAMPLES, SECTIONS, shareRange, shouldIgnore, sourceFrom } from '../netlify/lib/events.mjs';
 import { storeName } from '../netlify/lib/store.mjs';
+import { applyNewsletter, newsletterMode } from '../scripts/newsletter.mjs';
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1';
 const headers = (extra = {}) => new Headers({ 'user-agent': IPHONE, 'accept-language': 'de-DE,de;q=0.9', ...extra });
@@ -71,11 +72,65 @@ test('only production writes to the real store', () => {
 });
 
 test('everything the page can send is accepted by the server, and nothing is left over', () => {
-  const found = (pattern) => [...html.matchAll(pattern)].map((match) => match[1]).sort();
+  const found = (pattern) => [...new Set([...html.matchAll(pattern)].map((match) => match[1]))].sort();
   assert.deepEqual(found(/data-track-link="([^"]+)"/g), [...LINKS].sort());
   assert.deepEqual(found(/data-sample="([^"]+)"/g), [...SAMPLES].sort());
   assert.deepEqual(found(/data-reason="([^"]+)"/g), [...REASONS].sort());
-  for (const id of SECTIONS) assert.match(html, new RegExp(`id="${id}"`));
+  assert.deepEqual(found(/<details id="([^"]+)" data-question/g), [...QUESTIONS].sort());
+  assert.deepEqual(found(/data-idea="([^"]+)"/g), [...IDEAS].sort());
+  assert.deepEqual(found(/data-price="([^"]+)"/g), [...PRICE_ANSWERS].sort());
+  assert.deepEqual(found(/<section id="([^"]+)"/g), [...SECTIONS].sort());
   const external = html.match(/<a href="https:\/\/[^"]+"/g).length;
-  assert.equal(external, LINKS.length, 'every external link needs data-track-link');
+  assert.equal(external, html.match(/data-track-link="/g).length, 'every external link needs data-track-link');
+});
+
+const id = (digit) => `v${String(digit).repeat(16)}`;
+
+test('accepts only a well-formed page view id', () => {
+  assert.equal(pageViewId({ view: 'a'.repeat(16) }), `v${'a'.repeat(16)}`);
+  for (const view of [undefined, 1, '', 'a/b', 'A'.repeat(16), 'a'.repeat(17)]) assert.equal(pageViewId({ view }), null);
+});
+
+test('the journey counts page views, not events, and leaves out tests and old events', () => {
+  const { all, bySource } = journey([
+    `2026-12-26/view/home/friends/phone/de/DE/${id(1)}`,
+    `2026-12-26/time/30s/friends/phone/de/DE/${id(1)}`,
+    `2026-12-26/audio-play/brown-noise/friends/phone/de/DE/${id(1)}`,
+    `2026-12-26/question/q-hearing/friends/phone/de/DE/${id(1)}`,
+    `2026-12-26/idea/quiet-app/friends/phone/de/DE/${id(1)}`,
+    `2026-12-26/price/quiet-app-paid/friends/phone/de/DE/${id(1)}`,
+    `2026-12-26/signup/sent/friends/phone/de/DE/${id(1)}`,
+    `2026-12-26/view/home/direct/phone/en/US/${id(2)}`,
+    `2026-12-26/idea/none/direct/phone/en/US/${id(2)}`,
+    `2026-12-26/price/quiet-app-free/direct/phone/en/US/${id(2)}`,
+    `2026-12-26/view/home/test/phone/de/DE/${id(3)}`,
+    '2026-12-24/view/home/direct/phone/de/DE/0b9c6f0e-1111-4222-8333-444455556666',
+  ]);
+  assert.deepEqual(all.map(({ step, count }) => [step, count]), [['opened', 2], ['stayed', 1], ['took-part', 2], ['wants-an-idea', 1], ['would-pay', 1], ['asked-for-email', 1]]);
+  assert.deepEqual(Object.keys(bySource), ['direct', 'friends']);
+  assert.equal(bySource.direct[4].count, 0);
+});
+
+test('the range is wide with few visitors and narrow with many', () => {
+  assert.equal(shareRange(0, 0), null);
+  assert.deepEqual(shareRange(0, 10), [0, 28]);
+  assert.deepEqual(shareRange(5, 100), [2, 11]);
+  assert.deepEqual(shareRange(50, 1000), [4, 7]);
+});
+
+test('the newsletter form goes live only with a complete imprint', () => {
+  const ready = { CONTEXT: 'production', NEWSLETTER_USERNAME: 'finding-calm', IMPRINT_ADDRESS: 'x', IMPRINT_EMAIL: 'y' };
+  assert.equal(newsletterMode(ready).mode, 'live');
+  assert.equal(newsletterMode({ CONTEXT: 'deploy-preview' }).mode, 'preview');
+  for (const name of ['NEWSLETTER_USERNAME', 'IMPRINT_ADDRESS', 'IMPRINT_EMAIL']) {
+    assert.deepEqual(newsletterMode({ ...ready, [name]: ' ' }), { mode: 'off', missing: [name] });
+  }
+  assert.throws(() => newsletterMode({ ...ready, NEWSLETTER_USERNAME: 'https://buttondown.com/x' }));
+
+  const off = applyNewsletter(html, newsletterMode({ CONTEXT: 'production' }));
+  assert.doesNotMatch(off, /newsletter-email|NEWSLETTER|#newsletter/);
+  assert.match(off, /id="decision-guide"/);
+  const live = applyNewsletter(html, newsletterMode(ready));
+  assert.match(live, /action="https:\/\/buttondown\.com\/api\/emails\/embed-subscribe\/finding-calm"/);
+  assert.doesNotMatch(live, /NEWSLETTER/);
 });

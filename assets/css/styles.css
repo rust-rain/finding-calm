@@ -550,3 +550,33 @@ html.dark .legal-card li { color: var(--on-surface-variant); }
   border-radius: 999px;
   background: var(--primary);
 }
+
+.question-summary {
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+  padding: 1rem 3rem 1rem 1.25rem;
+}
+
+.question-summary::-webkit-details-marker {
+  display: none;
+}
+
+.question-summary::after {
+  content: "+";
+  position: absolute;
+  top: 0.8rem;
+  right: 1.25rem;
+  color: var(--primary);
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+details[open] > .question-summary::after {
+  content: "–";
+}
+
+.stats-row small {
+  grid-column: 1 / -1;
+  color: var(--on-surface-variant);
+}
