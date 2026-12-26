@@ -7,13 +7,14 @@ flowchart TD
   A[Opened the page] --> B[Stayed 30 seconds]
   B --> C[Took part<br/>sound, question, link, tap]
   C --> D[Chose something<br/>we should make]
-  D --> E[Would pay about €5]
+  D --> W[Would want<br/>a monthly email]
+  W --> E[Would pay about €5]
   E --> F[Gave an email address]
   F --> G[Confirms, comes back, replies]
   G --> H[Really pays]
 ```
 
-Each step costs a parent more than the one before, so it says more. A page view costs nothing and proves almost nothing. A confirmed email address is the first real signal. "I would pay" is only a tap: people say yes more easily than they pay.
+Each step costs a parent more than the one before, so it says more. A page view costs nothing and proves almost nothing. A confirmed email address is the first real signal. "I would want the email" and "I would pay" are only taps: people say yes more easily than they act.
 
 ## What we see, and what it means
 
@@ -24,7 +25,8 @@ Each step costs a parent more than the one before, so it says more. A page view 
 | What brought you here | Which problem they have | How strong it is |
 | What should we make next | Which idea to follow first | Whether it would sell |
 | About €5, once | A rough order of the ideas | The right price |
-| Newsletter form sent | Interest strong enough to give something | Confirmed addresses: see Buttondown |
+| Would want a monthly email | Whether the newsletter is worth switching on | How many would really give their address |
+| Newsletter form sent (once it is on) | Interest strong enough to give something | Confirmed addresses: see Buttondown |
 | Visitors from `email` | Whether subscribers come back (links in the newsletter end in `?from=email`) | Who they are |
 
 We cannot see returning visitors, age or income. Conversations answer that better.
@@ -38,6 +40,8 @@ The stats page shows a range next to every share. With 5 of 100, the true share 
 | 10 or more leave an email | Strong | Build the smallest version of the most wanted idea |
 | 3 to 9 | Promising, not proven | Improve the offer, bring 200 more readers |
 | 0 to 2 | The offer or the audience is wrong | Talk to parents before building anything |
+
+Until the newsletter form is on, this comes first: **switch it on when at least 10 of 100 real readers tap "Yes, I would want it".** Fewer means the offer is not wanted enough to publish an address for it.
 
 Before 100, do not decide anything from the numbers. Read them for surprises only.
 

@@ -483,6 +483,21 @@ if (ideas) {
   });
 }
 
+const emailWish = document.querySelector('[data-email-wish]');
+if (emailWish) {
+  emailWish.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-wish]');
+    if (!button) return;
+    count('email-wish', button.dataset.wish);
+    const status = emailWish.querySelector('[data-email-wish-status]');
+    status.textContent = button.dataset.wish === 'yes'
+      ? 'Thank you, we counted your yes. We do not know who you are, so we cannot write to you. If the email starts, you can sign up here.'
+      : 'Thank you. That helps too.';
+    status.focus();
+    emailWish.querySelector('[data-email-wish-options]').remove();
+  });
+}
+
 const newsletterForm = document.querySelector('[data-newsletter-form]');
 if (newsletterForm) {
   newsletterForm.addEventListener('submit', (event) => {

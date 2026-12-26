@@ -1,11 +1,15 @@
 # Newsletter
 
-The form is built and tested, but **production leaves it out** until three settings exist in Netlify. The build log says which one is missing.
+The form is built, but **the page does not show it** until three settings exist in Netlify. The build log says which one is missing. Until then the page asks one anonymous question instead: "Would you want one useful email a month?"
+
+**Why not collect addresses for later?** An email address is personal data even if we never write to it. We would need the same consent, privacy text and contact details as for a real newsletter, and parents would wait for an email that may never come. A counted tap needs none of that.
+
+**When to switch the form on:** see the table in the [learning plan](learning-plan.md).
 
 ## Switching it on (about 15 minutes, free up to 100 subscribers)
 
-1. Create an account at [buttondown.com](https://buttondown.com). Choose the user name `finding-calm` or similar.
-2. In Buttondown: accept the [data processing agreement](https://buttondown.com/legal/data-processing-agreement), add name and postal address to the email footer, leave double opt-in **on**, and switch open and click tracking **off**. The privacy page promises this.
+1. Done on 2026-12-26: the account `finding-calm` at [buttondown.com](https://buttondown.com) exists and is confirmed. Double opt-in is on; open tracking, click tracking and link tags are off. The privacy page promises this. The [data processing agreement](https://buttondown.com/legal/data-processing-agreement) is part of the contract.
+2. In Buttondown, *Settings → Email*: add the postal address, and `{{ newsletter.address }}` to the footer.
 3. In Netlify, *Project configuration → Environment variables*: `NEWSLETTER_USERNAME` (only the user name), `IMPRINT_ADDRESS` (lines separated by `;`), `IMPRINT_EMAIL`.
 4. Trigger a deploy, subscribe with your own address, click the link in the email, and check that you are on the list.
 

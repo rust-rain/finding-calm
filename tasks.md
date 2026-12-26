@@ -7,7 +7,7 @@ The one task board. V1 decisions and reasons: [launch spec](docs/2026-12-23-v1-l
 | ID | Task | Done when |
 |---|---|---|
 | V1-020 | Imprint: postal address and email. Set `IMPRINT_ADDRESS` and `IMPRINT_EMAIL` in Netlify, then redeploy. | Both appear on `/legal/imprint` and `/legal/privacy`. |
-| V1-024 | Newsletter: create the Buttondown account and set `NEWSLETTER_USERNAME` ([steps](docs/newsletter.md)). Needs V1-020. | A test address gets the confirmation email and is on the list. |
+| V1-024 | Newsletter: set `NEWSLETTER_USERNAME` to `finding-calm` ([steps](docs/newsletter.md)). The account exists. Needs V1-020, and enough parents who want it. | The form is live and a test address is on the list. |
 | V1-025 | Talk to ten parents about their last bad night ([plan](docs/learning-plan.md)). | Ten short notes, without names, and the three most common problems. |
 | V1-021 | Listen to the three samples on a real iPhone and Android phone, also with the silent switch on. | All three play, sound pleasant and loop without a click. |
 | V1-022 | Have a pediatrician or midwife read the safety box and the FAQ. | Reviewer role, date and scope are recorded; open points are cards here. |

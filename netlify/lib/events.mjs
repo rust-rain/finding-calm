@@ -15,6 +15,7 @@ export const QUESTIONS = [
 // Ideas that do not exist yet. The page says so. See docs/learning-plan.md.
 export const IDEAS = ['loudness-list', 'quiet-app', 'seven-evenings', 'none'];
 export const PRICE_ANSWERS = ['paid', 'free', 'no'];
+export const WISHES = ['yes', 'no'];
 export const TIMES = ['30s', '2min', '5min'];
 export const LINKS = [
   'citation-aap-crying',
@@ -67,6 +68,7 @@ const ALLOWED_LABELS = {
   time: TIMES,
   idea: IDEAS,
   price: IDEAS.filter((idea) => idea !== 'none').flatMap((idea) => PRICE_ANSWERS.map((answer) => `${idea}-${answer}`)),
+  'email-wish': WISHES,
   signup: ['sent'],
 };
 
@@ -74,8 +76,9 @@ const ALLOWED_LABELS = {
 const STEPS = {
   opened: ([event]) => event === 'view',
   stayed: ([event, label]) => event === 'time' && label === '30s',
-  'took-part': ([event]) => ['audio-play', 'question', 'reason', 'outbound-click', 'idea'].includes(event),
+  'took-part': ([event]) => ['audio-play', 'question', 'reason', 'outbound-click', 'idea', 'email-wish'].includes(event),
   'wants-an-idea': ([event, label]) => event === 'idea' && label !== 'none',
+  'wants-email': ([event, label]) => event === 'email-wish' && label === 'yes',
   'would-pay': ([event, label]) => event === 'price' && label.endsWith('-paid'),
   'asked-for-email': ([event]) => event === 'signup',
 };
