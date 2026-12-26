@@ -24,7 +24,7 @@ A cheap stand-in for ten interviews, collected on 26 December 2026 by three free
 3. I had it too loud. Have I harmed my baby?
 4. Does the phone's radiation matter? (German threads)
 
-Each answer needs sources and an entry in [claims.md](claims.md) first.
+Each answer needs sources and an entry in [claims.md](claims.md) first. Research and draft answers: [four open questions](2026-12-26-four-open-questions.md).
 
 ## How far to trust this
 
