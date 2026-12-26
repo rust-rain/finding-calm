@@ -25,6 +25,10 @@ flowchart LR
 
 Set `IMPRINT_ADDRESS` (lines separated by `;`) and `IMPRINT_EMAIL` in Netlify under *Project configuration → Environment variables*, then trigger a deploy. They appear in the imprint and the privacy page and stay out of this public repository.
 
+A PO box is not enough: the address must be one where letters and court documents can be delivered. It can be a service address instead of the home address.
+
+Sources for the legal pages, checked on 2026-12-26: [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html), [§ 18 MStV](https://www.gesetze-bayern.de/Content/Document/MStV-18), [Art. 13](https://dsgvo-gesetz.de/art-13-dsgvo/) and [Art. 21 GDPR](https://dsgvo-gesetz.de/art-21-dsgvo/), [Netlify's data processing agreement](https://www.netlify.com/pdf/netlify-dpa.pdf) (part of the self-serve terms; log periods in Exhibit II, transfers in section 14). No lawyer has read the pages. Update the privacy page whenever the site starts to use another service or stores something new.
+
 ## Newsletter
 
 Off until the imprint is complete and `NEWSLETTER_USERNAME` is set. Steps: [newsletter.md](newsletter.md).
