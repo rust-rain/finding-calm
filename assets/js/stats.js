@@ -6,6 +6,7 @@ const STEP_NAMES = {
   stayed: 'Stayed for 30 seconds or more',
   'took-part': 'Took part: a sound, a question, a link or a tap',
   'wants-an-idea': 'Chose something we should make',
+  'wants-email': 'Said they would want a monthly email',
   'would-pay': 'Said they would pay about €5 for it',
   'asked-for-email': 'Sent the newsletter form',
 };
@@ -13,6 +14,7 @@ const STEP_NAMES = {
 const GROUPS = [
   ['What we should make next', (stats) => stats.events.idea],
   ['Would they pay about €5 once?', (stats) => stats.events.price],
+  ['Would they want a monthly email?', (stats) => stats.events['email-wish']],
   ['Questions opened', (stats) => stats.events.question],
   ['Why people came', (stats) => stats.events.reason],
   ['Time with the page open', (stats) => stats.events.time],

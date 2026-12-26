@@ -27,7 +27,7 @@ Set `IMPRINT_ADDRESS` (lines separated by `;`) and `IMPRINT_EMAIL` in Netlify un
 
 ## Newsletter
 
-Off until the imprint is complete and `NEWSLETTER_USERNAME` is set. Steps: [newsletter.md](newsletter.md).
+The page asks anonymously who would want it. The form replaces that question once the imprint is complete and `NEWSLETTER_USERNAME` is set. Steps: [newsletter.md](newsletter.md).
 
 ## Name and domain
 

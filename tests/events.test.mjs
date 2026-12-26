@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { aggregate, deviceFrom, eventKey, IDEAS, journey, languageFrom, LINKS, pageViewId, PRICE_ANSWERS, QUESTIONS, REASONS, SAMPLES, SECTIONS, shareRange, shouldIgnore, sourceFrom } from '../netlify/lib/events.mjs';
+import { aggregate, deviceFrom, eventKey, IDEAS, journey, languageFrom, LINKS, pageViewId, PRICE_ANSWERS, QUESTIONS, REASONS, SAMPLES, SECTIONS, shareRange, shouldIgnore, sourceFrom, WISHES } from '../netlify/lib/events.mjs';
 import { storeName } from '../netlify/lib/store.mjs';
 import { applyNewsletter, newsletterMode } from '../scripts/newsletter.mjs';
 
@@ -79,6 +79,7 @@ test('everything the page can send is accepted by the server, and nothing is lef
   assert.deepEqual(found(/<details id="([^"]+)" data-question/g), [...QUESTIONS].sort());
   assert.deepEqual(found(/data-idea="([^"]+)"/g), [...IDEAS].sort());
   assert.deepEqual(found(/data-price="([^"]+)"/g), [...PRICE_ANSWERS].sort());
+  assert.deepEqual(found(/data-wish="([^"]+)"/g), [...WISHES].sort());
   assert.deepEqual(found(/<section id="([^"]+)"/g), [...SECTIONS].sort());
   const external = html.match(/<a href="https:\/\/[^"]+"/g).length;
   assert.equal(external, html.match(/data-track-link="/g).length, 'every external link needs data-track-link');
@@ -98,6 +99,8 @@ test('the journey counts page views, not events, and leaves out tests and old ev
     `2026-12-26/audio-play/brown-noise/friends/phone/de/DE/${id(1)}`,
     `2026-12-26/question/q-hearing/friends/phone/de/DE/${id(1)}`,
     `2026-12-26/idea/quiet-app/friends/phone/de/DE/${id(1)}`,
+    `2026-12-26/email-wish/yes/friends/phone/de/DE/${id(1)}`,
+    `2026-12-26/email-wish/no/direct/phone/en/US/${id(2)}`,
     `2026-12-26/price/quiet-app-paid/friends/phone/de/DE/${id(1)}`,
     `2026-12-26/signup/sent/friends/phone/de/DE/${id(1)}`,
     `2026-12-26/view/home/direct/phone/en/US/${id(2)}`,
@@ -106,9 +109,10 @@ test('the journey counts page views, not events, and leaves out tests and old ev
     `2026-12-26/view/home/test/phone/de/DE/${id(3)}`,
     '2026-12-24/view/home/direct/phone/de/DE/0b9c6f0e-1111-4222-8333-444455556666',
   ]);
-  assert.deepEqual(all.map(({ step, count }) => [step, count]), [['opened', 2], ['stayed', 1], ['took-part', 2], ['wants-an-idea', 1], ['would-pay', 1], ['asked-for-email', 1]]);
+  assert.deepEqual(all.map(({ step, count }) => [step, count]), [['opened', 2], ['stayed', 1], ['took-part', 2], ['wants-an-idea', 1], ['wants-email', 1], ['would-pay', 1], ['asked-for-email', 1]]);
   assert.deepEqual(Object.keys(bySource), ['direct', 'friends']);
-  assert.equal(bySource.direct[4].count, 0);
+  assert.equal(bySource.direct.find(({ step }) => step === 'wants-email').count, 0);
+  assert.equal(bySource.direct.find(({ step }) => step === 'would-pay').count, 0);
 });
 
 test('the range is wide with few visitors and narrow with many', () => {
@@ -121,16 +125,20 @@ test('the range is wide with few visitors and narrow with many', () => {
 test('the newsletter form goes live only with a complete imprint', () => {
   const ready = { CONTEXT: 'production', NEWSLETTER_USERNAME: 'finding-calm', IMPRINT_ADDRESS: 'x', IMPRINT_EMAIL: 'y' };
   assert.equal(newsletterMode(ready).mode, 'live');
-  assert.equal(newsletterMode({ CONTEXT: 'deploy-preview' }).mode, 'preview');
+  assert.equal(newsletterMode({ ...ready, CONTEXT: 'deploy-preview' }).mode, 'preview');
+  assert.equal(newsletterMode({ CONTEXT: 'deploy-preview' }).mode, 'off');
   for (const name of ['NEWSLETTER_USERNAME', 'IMPRINT_ADDRESS', 'IMPRINT_EMAIL']) {
     assert.deepEqual(newsletterMode({ ...ready, [name]: ' ' }), { mode: 'off', missing: [name] });
   }
   assert.throws(() => newsletterMode({ ...ready, NEWSLETTER_USERNAME: 'https://buttondown.com/x' }));
 
   const off = applyNewsletter(html, newsletterMode({ CONTEXT: 'production' }));
-  assert.doesNotMatch(off, /newsletter-email|NEWSLETTER|#newsletter/);
+  assert.doesNotMatch(off, /newsletter-email|NEWSLETTER|buttondown\.com/);
+  assert.equal(off.match(/id="newsletter"/g).length, 1);
+  assert.match(off, /data-wish="yes"/);
   assert.match(off, /id="decision-guide"/);
   const live = applyNewsletter(html, newsletterMode(ready));
   assert.match(live, /action="https:\/\/buttondown\.com\/api\/emails\/embed-subscribe\/finding-calm"/);
-  assert.doesNotMatch(live, /NEWSLETTER/);
+  assert.doesNotMatch(live, /NEWSLETTER|data-wish/);
+  assert.equal(live.match(/id="newsletter"/g).length, 1);
 });
