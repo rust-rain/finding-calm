@@ -23,7 +23,7 @@ For the launch in December 2026 the evidence was checked again. Two of the four 
 ## What is in it
 
 - **A one-page guide:** why white noise may help, how parents use it in real life (three everyday scenes), a sound sampler, a decision guide (playlist, app or machine?), and a shortlist.
-- **A Q&A for critical parents:** 16 questions, each saying how good the evidence is. Every claim and its source is in [docs/claims.md](docs/claims.md).
+- **A Q&A for critical parents:** 20 questions, each saying how good the evidence is. Every claim and its source is in [docs/claims.md](docs/claims.md).
 - **A question back:** which of three ideas should exist, and would you pay for it? What the answers are for is in the [learning plan](docs/learning-plan.md).
 - **A sound sampler** with three loops (fan, ocean, brown noise). Only one plays at a time.
 - **A small shortlist:** 4 Spotify playlists, 3 apps, 3 sound machines. Each one comes with a trade-off, because nothing is perfect for every family.

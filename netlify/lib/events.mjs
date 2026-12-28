@@ -10,7 +10,7 @@ export const SAMPLES = ['white-noise', 'ocean-waves', 'brown-noise'];
 export const REASONS = ['settling', 'household-noise', 'choosing', 'safety', 'curious'];
 export const QUESTIONS = [
   'q-works', 'q-colic', 'q-sleep-quality', 'q-hearing', 'q-development', 'q-sids', 'q-ask-first', 'q-loud', 'q-where', 'q-how-long',
-  'q-habit', 'q-colour', 'q-start', 'q-necessary', 'q-who', 'q-money',
+  'q-habit', 'q-too-loud', 'q-radiation', 'q-wakes', 'q-stop', 'q-colour', 'q-start', 'q-necessary', 'q-who', 'q-money',
 ];
 // Ideas that do not exist yet. The page says so. See docs/learning-plan.md.
 export const IDEAS = ['loudness-list', 'quiet-app', 'seven-evenings', 'none'];
@@ -35,6 +35,16 @@ export const LINKS = [
   'citation-review-2024',
   'citation-review-2025',
   'citation-newborn-trial',
+  'citation-toddlers-2005',
+  'citation-waking-2012',
+  'citation-routine-2009',
+  'citation-routine-2017',
+  'citation-who-listening',
+  'citation-mri-2015',
+  'citation-cdc-hearing',
+  'citation-phones-2024',
+  'citation-phones-rats-2025',
+  'citation-phones-rats-2026',
   'spotify-white-noise-baby-sleep',
   'spotify-clean-white-noise-10-hours',
   'spotify-fan-sounds-for-sleep',

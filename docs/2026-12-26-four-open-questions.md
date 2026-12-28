@@ -1,6 +1,6 @@
 # Four open questions: what research says
 
-Research for the four gaps named in [what parents say online](2026-12-26-parent-voices.md). 26 December 2026. Nothing here is on the website yet.
+Research for the four gaps named in [what parents say online](2026-12-26-parent-voices.md). 26 December 2026. The answers went on the website on 28 December 2026; the page has the final wording, and [claims.md](claims.md) lists each claim.
 
 ## Summary
 
@@ -117,4 +117,3 @@ Research for the four gaps named in [what parents say online](2026-12-26-parent-
 - **Read:** the abstract of every paper, and the official pages. **Not read:** the full papers.
 - "No study found" means targeted searches in PubMed and on the web, not a systematic review. Forquer and Johnson is not in PubMed, so others may be missing too.
 - No doctor has checked these answers. Question 3 needs it most, because a parent may decide from it whether to have a baby's hearing tested.
-- Before publishing: add each claim to [claims.md](claims.md), as its rule says.
