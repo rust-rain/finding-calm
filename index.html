@@ -363,6 +363,21 @@
               </div>
             </details>
           </div>
+
+          <div class="mt-10 rounded-lg bg-surface-container-low px-5 py-6" data-ask hidden>
+            <h3 id="ask-title" class="font-headline mb-2 text-xl text-on-surface">Your question isn’t here?</h3>
+            <p class="font-body text-base leading-relaxed text-on-surface-variant outline-none" tabindex="-1" role="status" data-ask-status>Ask it anonymously. If several parents ask the same thing, we look for good evidence and add an answer here.</p>
+            <form class="mt-4" method="post" action="/api/question" data-ask-form>
+              <label for="ask-question" class="block font-body text-sm font-semibold text-on-surface">Your question</label>
+              <textarea id="ask-question" name="question" rows="3" required minlength="5" maxlength="300" aria-describedby="ask-note" class="mt-2 block w-full rounded border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-base text-on-surface"></textarea>
+              <div class="absolute -left-[9999px]" aria-hidden="true">
+                <label for="ask-website">Leave this empty</label>
+                <input id="ask-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <p id="ask-note" class="mt-3 font-body text-sm leading-relaxed text-on-surface-variant"><strong class="text-on-surface">We cannot answer you personally.</strong> If you are worried about your baby, call your doctor. Please leave out names and other private details. We keep only the text and the day, and delete both after 90 days. <a href="legal/privacy.html#questions" class="underline underline-offset-4">Privacy</a></p>
+              <button type="submit" class="mt-4 min-h-[48px] rounded-full bg-primary px-8 font-label text-base font-medium text-on-primary transition-opacity hover:opacity-90">Send anonymously</button>
+            </form>
+          </div>
         </div>
       </section>
 

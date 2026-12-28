@@ -22,6 +22,7 @@ Each step costs a parent more than the one before, so it says more. A page view 
 |---|---|---|
 | Stayed 30 seconds, by source | Which channel brings the right people. Also removes most automated visits. | Whether they liked it |
 | Questions opened | What worries parents most: the best topics for emails and the headline | Whether the answer helped |
+| Questions parents send us ([how to read them](launch-checklist.md)) | What we have not answered yet, in their words | How common it is. Asked three times in a month: research it (our own rule) |
 | What brought you here | Which problem they have | How strong it is |
 | What should we make next | Which idea to follow first | Whether it would sell |
 | About €5, once | A rough order of the ideas | The right price |

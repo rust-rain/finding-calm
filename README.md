@@ -24,6 +24,7 @@ For the launch in December 2026 the evidence was checked again. Two of the four 
 
 - **A one-page guide:** why white noise may help, how parents use it in real life (three everyday scenes), a sound sampler, a decision guide (playlist, app or machine?), and a shortlist.
 - **A Q&A for critical parents:** 20 questions, each saying how good the evidence is. Every claim and its source is in [docs/claims.md](docs/claims.md).
+- **An anonymous question box:** parents send what is missing. Only the text and the day are stored, and deleted after 90 days.
 - **A question back:** which of three ideas should exist, and would you pay for it? What the answers are for is in the [learning plan](docs/learning-plan.md).
 - **A sound sampler** with three loops (fan, ocean, brown noise). Only one plays at a time.
 - **A small shortlist:** 4 Spotify playlists, 3 apps, 3 sound machines. Each one comes with a trade-off, because nothing is perfect for every family.
@@ -31,7 +32,7 @@ For the launch in December 2026 the evidence was checked again. Two of the four 
 - **A disclosure page** that states how recommendations are chosen and that there is no monetization.
 - **Sources** for the claims about noise and sleep (PubMed and the American Academy of Pediatrics).
 
-It is plain HTML, CSS and JavaScript. A small build script compiles the styles and copies only the public files. Two small Netlify Functions count events and return the totals.
+It is plain HTML, CSS and JavaScript. A small build script compiles the styles and copies only the public files. Small Netlify Functions count events, return the totals, and take in and later delete parents’ questions.
 
 ## Run it
 
