@@ -1,9 +1,22 @@
 import { randomUUID } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
-import { cleanQuestion, DAILY_LIMIT, questionKey } from '../lib/questions.mjs';
+import { cleanQuestion, freePlaces, questionKey } from '../lib/questions.mjs';
 import { storeName } from '../lib/store.mjs';
 
 const MAX_BODY_LENGTH = 4000;
+
+/**
+ * Takes one of the day's DAILY_LIMIT places. Counting the stored questions is not enough: many requests at the
+ * same moment would all see a free place. `onlyIfNew` gives each place away only once.
+ */
+async function takePlace(store, day) {
+  const { blobs } = await store.list({ prefix: `${day}/` });
+  for (const place of freePlaces(blobs.map((blob) => blob.key.slice(day.length + 1)), 5)) {
+    const { modified } = await store.set(`${day}/${place}`, '1', { onlyIfNew: true });
+    if (modified) return true;
+  }
+  return false;
+}
 
 export default async (request, context) => {
   // Browsers do not let other websites send this type to us, so their forms cannot fill the box.
@@ -25,18 +38,18 @@ export default async (request, context) => {
   const text = cleanQuestion(body?.question);
   if (!text) return new Response('Not a usable question', { status: 400 });
 
-  const store = getStore(storeName(context, 'questions'));
   const key = questionKey(text, randomUUID().slice(0, 8));
-  const { blobs } = await store.list({ prefix: key.slice(0, 11) });
-  if (blobs.length >= DAILY_LIMIT) return new Response('Full for today', { status: 503 });
+  if (!(await takePlace(getStore(storeName(context, 'question-places')), key.slice(0, 10)))) {
+    return new Response('Full for today', { status: 503 });
+  }
 
-  await store.set(key, text);
+  await getStore(storeName(context, 'questions')).set(key, text);
   return new Response(null, { status: 204 });
 };
 
 export const config = {
   path: '/api/question',
   method: 'POST',
-  // Netlify did not enforce this on a preview (28 December 2026), so DAILY_LIMIT is what we rely on.
+  // Netlify did not enforce this on a preview (28 December 2026), so the daily places are what we rely on.
   rateLimit: { windowLimit: 5, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 };

@@ -23,6 +23,12 @@ export function questionKey(text, id, now = new Date()) {
   return `${now.toISOString().slice(0, 10)}/${start}-${id}.txt`;
 }
 
+/** Up to `count` random free places of the day, from 0 to DAILY_LIMIT - 1. */
+export function freePlaces(taken, count, random = Math.random) {
+  const free = Array.from({ length: DAILY_LIMIT }, (_, place) => String(place)).filter((place) => !taken.includes(place));
+  return Array.from({ length: Math.min(count, free.length) }, () => free.splice(Math.floor(random() * free.length), 1)[0]);
+}
+
 /** Keys of questions that have been stored for KEEP_DAYS days or more. */
 export function expiredKeys(keys, now = new Date()) {
   const today = Date.parse(now.toISOString().slice(0, 10));

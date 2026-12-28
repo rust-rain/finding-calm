@@ -24,7 +24,7 @@ flowchart LR
 - **Not counted in the statistics.** A count would carry the page view id and the same day, which could connect a question with a visit.
 - **Readable file names.** The name starts with the first words of the question, because the Netlify list shows only names.
 - **Hidden without JavaScript.** A plain form could put the question into the address and so into server logs.
-- **Our own daily limit.** On a preview, Netlify did not enforce the limit per visitor: 40 of 40 quick requests got through. After 100 questions in a day the box says that it did not work. Someone could block it for a day that way, which is better than a store full of spam.
+- **Our own daily limit.** On a preview, Netlify did not enforce the limit per visitor: 40 of 40 quick requests got through. Each question therefore takes one of 100 numbered places a day (`question-places`, without any content), and the store gives each place away only once, also when many arrive together. After that, the box says that it did not work. Someone could block it for a day that way, which is better than a store full of spam.
 - **An error is shown as an error.** A parent must not think a question was sent when it was not.
 
 ## Reading the questions

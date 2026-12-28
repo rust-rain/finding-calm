@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { cleanQuestion, expiredKeys, KEEP_DAYS, MAX_LENGTH, MIN_LENGTH, questionKey } from '../netlify/lib/questions.mjs';
+import { cleanQuestion, DAILY_LIMIT, expiredKeys, freePlaces, KEEP_DAYS, MAX_LENGTH, MIN_LENGTH, questionKey } from '../netlify/lib/questions.mjs';
 import { storeName } from '../netlify/lib/store.mjs';
 
 const now = new Date('2026-12-28T23:15:00Z');
@@ -25,6 +25,14 @@ test('questions are deleted after 90 days, not before', () => {
   const key = (daysAgo) => `${new Date(now - daysAgo * 86_400_000).toISOString().slice(0, 10)}/a-1.txt`;
   assert.equal(KEEP_DAYS, 90);
   assert.deepEqual(expiredKeys([key(0), key(89), key(90), key(400)], now), [key(90), key(400)]);
+});
+
+test('offers only free places of the day', () => {
+  const all = Array.from({ length: DAILY_LIMIT }, (_, place) => String(place));
+  assert.deepEqual(freePlaces(all, 5), []);
+  assert.deepEqual(freePlaces(all.slice(1), 5), ['0']);
+  assert.equal(new Set(freePlaces([], 5)).size, 5);
+  assert.ok(all.includes(freePlaces([], 1, () => 0.9999)[0]));
 });
 
 test('questions have their own store', () => {

@@ -3,7 +3,7 @@ import { expiredKeys } from '../lib/questions.mjs';
 
 // Netlify runs scheduled functions only for the live site, so this one also cleans up after previews.
 export default async () => {
-  for (const name of ['questions', 'questions-preview']) {
+  for (const name of ['questions', 'question-places', 'questions-preview', 'question-places-preview']) {
     const store = getStore(name);
     const { blobs } = await store.list();
     const expired = expiredKeys(blobs.map((blob) => blob.key));
