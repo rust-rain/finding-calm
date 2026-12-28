@@ -30,7 +30,26 @@ Every factual claim on the page, its source, and what the source really says. Ch
 | Fan and SIDS: linked, not proven, about air | [Coleman-Phox 2008](https://pubmed.ncbi.nlm.nih.gov/18838649/) | Case-control study about room ventilation. | Cannot prove a cause |
 | Safe sleep rules | [AAP 2026](https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx) | Exactly this. | Official advice |
 | Nothing supports constant routine use in newborn care | [Bhatt 2026](https://pubmed.ncbi.nlm.nih.gov/43116486/) | "Routine continuous exposure is unsupported." Hospital newborns. | Narrative review |
-| No good study on habit, noise colours or long-term quiet use | Our searches | Nothing fitting found. | Absence of evidence |
+| No good study on noise colours or long-term quiet use | Our searches | Nothing fitting found. | Absence of evidence |
+
+## Stopping, too loud, radiation
+
+Added on 28 December 2026. Abstracts and official pages were read, not the full papers. Longer version with the evidence against each answer: [four open questions](2026-12-26-four-open-questions.md).
+
+| Claim on the page | Source | What it says | Strength |
+|---|---|---|---|
+| One of four toddlers woke at night again when the noise was stopped | [Forquer 2005](https://eric.ed.gov/?id=EJ698945) | 75 dB all night, parents' notes. Three of four slept better at the end. **Corrected:** the page had said there was no study on habit. | Four children |
+| Up to about three wakings a night at 0–2 months, two or three at 1–2 years | [Galland 2012](https://pubmed.ncbi.nlm.nih.gov/21784676/) | 34 studies. Range 0–3.4 and 0–2.5. | Review |
+| Bedtime routine: asleep faster, fewer wakings | [Mindell 2009](https://pubmed.ncbi.nlm.nih.gov/19480226/) | Randomised, 405 mothers, children 7–36 months. Reported by mothers. White noise not tested. | Good trial |
+| Most change in the first three nights | [Mindell 2017](https://pubmed.ncbi.nlm.nih.gov/28985580/) | Randomised, 134 families. Two authors employed by Johnson & Johnson, two advised it. | Trial, conflict of interest |
+| Fading timer; turning it down slowly | Our idea | Nobody has tested it. The page says so. | None |
+| Hearing often recovers; long, repeated or extremely loud sound can do lasting damage | [WHO](https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening) | Exactly this, but not about babies. | Official advice |
+| None of 751 babies had a hearing problem after MRI scans in pregnancy | [Strizek 2015](https://pubmed.ncbi.nlm.nih.gov/25575119/) | 0 of 751, against 34 of 10,042 without a scan. Short, and before birth. | Indirect |
+| Signs of hearing loss | [CDC](https://www.cdc.gov/hearing-loss-children/about/index.html) | Exactly this. Also after a passed screening. | Official advice |
+| "Probably not, if it was only for a short time" | Our conclusion | From the lines above. **No doctor has checked it.** | Judgement |
+| Phones likely do not raise the risk of brain tumours, also in the young | [Karipidis 2024](https://pubmed.ncbi.nlm.nih.gov/39241333/) | 63 articles, moderate certainty. No babies. | Strong review |
+| More tumours in male rats, disputed | [Mevissen 2025](https://pubmed.ncbi.nlm.nih.gov/40339346/), [Belenki 2026](https://pubmed.ncbi.nlm.nih.gov/41802968/) | High certainty, then rated again as low (brain) and moderate (heart). | Animals |
+| Much less radiation across the room | [BfS](https://www.bfs.de/DE/themen/emf/mobilfunk/vorsorge/smartphone-tablet/smartphone-tablet_node.html) | Exposure falls clearly with distance. | Official advice |
 
 ## Products
 
