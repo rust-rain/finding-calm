@@ -457,6 +457,43 @@ function openLinkedQuestion() {
 openLinkedQuestion();
 window.addEventListener('hashchange', openLinkedQuestion);
 
+// The question box. It is deliberately not counted, so that a question cannot be connected with a visit.
+const ask = document.querySelector('[data-ask]');
+if (ask) {
+  const form = ask.querySelector('[data-ask-form]');
+  const status = ask.querySelector('[data-ask-status]');
+  const button = form.querySelector('button');
+  ask.hidden = false;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    let message = 'This did not work, and your question was not sent. Please try again later.';
+    let isSent = false;
+
+    try {
+      const response = await fetch('/api/question', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: form.elements.question.value, website: form.elements.website.value }),
+      });
+      isSent = response.ok;
+      if (response.status === 400) message = 'Please write your question in a few words, then send it again.';
+      if (response.status === 429) message = 'That was a bit fast. Please wait a minute, then send it again.';
+    } catch (error) {
+      // Offline: the message above is right.
+    }
+
+    if (isSent) {
+      message = 'Thank you, your question has arrived. We do not know who you are, so we cannot write back. Please look here again in a few weeks.';
+      form.remove();
+    }
+    button.disabled = false;
+    status.textContent = message;
+    status.focus();
+  });
+}
+
 const ideas = document.querySelector('[data-ideas]');
 if (ideas) {
   const steps = { idea: ideas.querySelector('[data-idea-step]'), price: ideas.querySelector('[data-price-step]'), thanks: ideas.querySelector('[data-thanks-step]') };
