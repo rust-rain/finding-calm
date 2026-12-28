@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
-import { cleanQuestion, questionKey } from '../lib/questions.mjs';
+import { cleanQuestion, DAILY_LIMIT, questionKey } from '../lib/questions.mjs';
 import { storeName } from '../lib/store.mjs';
 
 const MAX_BODY_LENGTH = 4000;
@@ -25,12 +25,18 @@ export default async (request, context) => {
   const text = cleanQuestion(body?.question);
   if (!text) return new Response('Not a usable question', { status: 400 });
 
-  await getStore(storeName(context, 'questions')).set(questionKey(text, randomUUID().slice(0, 8)), text);
+  const store = getStore(storeName(context, 'questions'));
+  const key = questionKey(text, randomUUID().slice(0, 8));
+  const { blobs } = await store.list({ prefix: key.slice(0, 11) });
+  if (blobs.length >= DAILY_LIMIT) return new Response('Full for today', { status: 503 });
+
+  await store.set(key, text);
   return new Response(null, { status: 204 });
 };
 
 export const config = {
   path: '/api/question',
   method: 'POST',
+  // Netlify did not enforce this on a preview (28 December 2026), so DAILY_LIMIT is what we rely on.
   rateLimit: { windowLimit: 5, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 };

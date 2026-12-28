@@ -13,7 +13,7 @@ flowchart LR
 
 - [x] Box under the Q&A: one field, up to 300 characters, no name, email or account
 - [x] Stored: the text and the day. Nothing else, and no link to the visit counts
-- [x] Hidden trap field, length limit and rate limit against spam
+- [x] Hidden trap field, length limit and at most 100 questions a day against spam
 - [x] Daily job deletes questions after 90 days, also those from previews
 - [x] Privacy page explains it
 
@@ -24,6 +24,7 @@ flowchart LR
 - **Not counted in the statistics.** A count would carry the page view id and the same day, which could connect a question with a visit.
 - **Readable file names.** The name starts with the first words of the question, because the Netlify list shows only names.
 - **Hidden without JavaScript.** A plain form could put the question into the address and so into server logs.
+- **Our own daily limit.** On a preview, Netlify did not enforce the limit per visitor: 40 of 40 quick requests got through. After 100 questions in a day the box says that it did not work. Someone could block it for a day that way, which is better than a store full of spam.
 - **An error is shown as an error.** A parent must not think a question was sent when it was not.
 
 ## Reading the questions

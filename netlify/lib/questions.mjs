@@ -4,6 +4,8 @@
 export const MIN_LENGTH = 5;
 export const MAX_LENGTH = 300;
 export const KEEP_DAYS = 90;
+// Far more than we expect. It keeps a flood of spam from filling the store.
+export const DAILY_LIMIT = 100;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Returns the cleaned question, or null when it is not a usable text. */
